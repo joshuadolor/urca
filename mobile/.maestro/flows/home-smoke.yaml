@@ -1,0 +1,9 @@
+# E2E: App opens to Catholic Home (no sign-in).
+# Run with: maestro test .maestro/flows/home-smoke.yaml
+appId: com.urca.app
+---
+- launchApp
+- assertVisible:
+    text: "Catholic Home"
+- assertVisible:
+    text: "Home"

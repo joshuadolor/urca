@@ -1,0 +1,42 @@
+---
+description: Feature development pipeline – 5 agents (Roman Catholic expert, backend dev/reviewer, frontend dev/reviewer); run in order; backend and frontend must pass review before proceeding.
+alwaysApply: true
+---
+
+# URCA – Agent pipeline and feature workflow
+
+This project uses **5 specialized agents** in `.cursor/agents/` to develop features. Follow this pipeline so content is correct, backend is secure and tested, and frontend matches the design system.
+
+## The 5 agents
+
+| Agent | Purpose |
+|-------|--------|
+| **roman-catholic-expert** | Prepares Catholic data, liturgy, doctrine, and content spec for the feature. |
+| **backend-dev** | Implements Node.js/Express API and security; writes unit tests. |
+| **backend-reviewer** | Reviews backend for cleanliness, readability, and security; must pass before frontend. |
+| **frontend-dev** | Implements React Native UI using the **template folder** as design system. |
+| **frontend-reviewer** | Reviews frontend for template alignment and reusable components; must pass before e2e tests. |
+
+## Feature pipeline (order of work)
+
+1. **roman-catholic-expert** → Prepares data/content spec (liturgy, prayers, scripture, rules).
+2. **backend-dev** → Implements API, validation, security, and unit tests.
+3. **backend-reviewer** → Reviews backend; if FAIL, back to backend-dev until PASS.
+4. **frontend-dev** → Implements UI using template folder as design system.
+5. **frontend-reviewer** → Reviews frontend; if FAIL, back to frontend-dev until PASS.
+6. **frontend-dev** → Adds e2e tests for the new feature.
+
+## Rules
+
+- **Template folder** (`template/`) is the design system; frontend must follow it and use reusable components.
+- **Backend is done** only when backend-reviewer **passes**.
+- **Frontend is done** only when frontend-reviewer **passes**; only then add e2e tests.
+- **Roman Catholic expert** runs first so liturgy, doctrine, and content are correct before any code.
+
+## Agent files (invoke by name)
+
+- `roman-catholic-expert.md`
+- `backend-dev.md`
+- `backend-reviewer.md`
+- `frontend-dev.md`
+- `frontend-reviewer.md`

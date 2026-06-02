@@ -1,0 +1,32 @@
+# E2E: Open Daily Rosary from home, advance one bead, open meditation
+# Assumes app opens to Home (no sign-in required)
+# Run with: maestro test .maestro/flows/rosary-daily.yaml
+appId: com.urca.app
+---
+- launchApp
+- extendedWaitUntil:
+    visible:
+      id: "home-rosary-cta"
+    timeout: 15000
+- tapOn:
+    id: "home-rosary-cta"
+- extendedWaitUntil:
+    visible:
+      id: "rosary-screen"
+    timeout: 5000
+- assertVisible:
+    text: "Next Bead"
+- tapOn:
+    id: "rosary-next-bead"
+- assertVisible:
+    text: "Next Bead"
+- tapOn:
+    id: "rosary-view-meditation"
+- assertVisible:
+    text: "Meditation"
+- tapOn:
+    text: "Close"
+- tapOn:
+    id: "rosary-close"
+- assertVisible:
+    id: "home-rosary-cta"

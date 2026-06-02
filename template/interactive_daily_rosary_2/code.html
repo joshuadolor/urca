@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interactive Daily Rosary - Light Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#8B5E3C","off-white": "#FDFBF7",
+                        "charcoal": "#2D2D2D",
+                        "accent": "#C4A484"
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --warm-glow: radial-gradient(circle at center, rgba(139, 94, 60, 0.05) 0%, rgba(253, 251, 247, 0) 70%);
+            --pearlescent: linear-gradient(135deg, #fdfcfb 0%, #e2d1c3 100%);
+            --wood-grain: linear-gradient(45deg, #a67c52 0%, #8b5e3c 100%);
+        }
+        body {
+            font-family: 'Lexend', sans-serif;
+            background-color: #FDFBF7;
+        }
+        .bg-warm-glow {
+            background: var(--warm-glow);
+        }
+        .bead-pearlescent {
+            background: var(--pearlescent);
+            box-shadow: inset -1px -1px 3px rgba(0,0,0,0.1), 1px 1px 3px rgba(255,255,255,0.8);
+        }
+        .bead-wooden {
+            background: var(--wood-grain);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.15), inset 0 1px 1px rgba(255,255,255,0.2);
+        }
+        .bead-active {
+            box-shadow: 0 0 15px rgba(139, 94, 60, 0.4), 0 0 2px rgba(139, 94, 60, 0.6);
+            border: 2px solid #8B5E3C;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-charcoal min-h-screen flex flex-col overflow-hidden">
+<header class="flex items-center justify-between px-6 py-4 bg-off-white/80 backdrop-blur-md z-10">
+<button class="p-2 hover:bg-stone-200 rounded-full transition-colors">
+<span class="material-symbols-outlined text-stone-500">close</span>
+</button>
+<div class="text-center">
+<h1 class="text-[10px] uppercase tracking-[0.2em] text-stone-500 font-bold">The Joyful Mysteries</h1>
+<p class="text-sm font-semibold text-primary">The First Decade</p>
+</div>
+<button class="p-2 hover:bg-stone-200 rounded-full transition-colors">
+<span class="material-symbols-outlined text-stone-500">volume_up</span>
+</button>
+</header>
+<main class="flex-1 flex flex-col items-center justify-center relative px-6">
+<div class="absolute inset-0 bg-warm-glow pointer-events-none"></div>
+<div class="relative w-full aspect-square max-w-[320px] flex items-center justify-center">
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="absolute -top-4 w-6 h-6 bead-wooden rounded-full bead-active z-20"></div>
+<div class="absolute top-6 right-16 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+<div class="absolute top-28 right-4 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+<div class="absolute bottom-28 right-4 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+<div class="absolute bottom-6 right-16 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+<div class="absolute -bottom-4 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+<div class="absolute bottom-6 left-16 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+<div class="absolute bottom-28 left-4 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+<div class="absolute top-28 left-4 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+<div class="absolute top-6 left-16 w-5 h-5 bead-pearlescent rounded-full border border-stone-200/50"></div>
+</div>
+<div class="z-10 w-3/4 h-3/4 rounded-full overflow-hidden border-[6px] border-white shadow-xl relative group">
+<img class="w-full h-full object-cover" data-alt="Classical painting of the Annunciation of Mary" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCBU0vqEyJiCcFOUWwNRFe2nc1YJoSb0WmJlZE6Zt_E_IBdtDuoeuNsonjLVCDQm9sCYG1GtWyZFQy8YHyGxWX6PPV2025R8F8bYQgk2vCJRZMiQyDy8cO4RgT5yvoqPk2Na1CcASTRquidD-POBYJcN0CmCp1AeQ23-dv6O3cwAXPaVahO1_k_DucaEYbdRbMyBB4_LNfPYamhQZWanxFGuFih0Aa0Enlu5KMPppL2544s4eIQ46pOjxTnzBwABaPP9tuzNqoRS05D"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent flex flex-col justify-end p-6 text-center">
+<h2 class="text-white text-base font-bold">The Annunciation</h2>
+<p class="text-white/90 text-[10px] italic mt-0.5">"Behold, I am the servant of the Lord."</p>
+</div>
+</div>
+</div>
+<div class="mt-10 flex items-center gap-6">
+<div class="flex flex-col items-center">
+<span class="text-primary text-xl font-bold">1/10</span>
+<span class="text-[9px] uppercase text-stone-400 font-bold tracking-widest">Hail Marys</span>
+</div>
+<div class="h-8 w-[1px] bg-stone-200"></div>
+<div class="flex flex-col items-center">
+<span class="text-charcoal text-xl font-bold">1/5</span>
+<span class="text-[9px] uppercase text-stone-400 font-bold tracking-widest">Decades</span>
+</div>
+</div>
+</main>
+<section class="w-full bg-white rounded-t-[2.5rem] p-8 shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.08)] border-t border-stone-100">
+<div class="max-w-md mx-auto flex flex-col gap-5">
+<div class="flex items-center gap-2 px-4">
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-stone-100 rounded-full"></div>
+<div class="h-1 flex-1 bg-stone-100 rounded-full"></div>
+</div>
+<div class="space-y-3">
+<h3 class="text-primary font-bold text-center uppercase tracking-[0.2em] text-[10px]">Hail Mary</h3>
+<div class="max-h-40 overflow-y-auto px-2">
+<p class="text-lg leading-relaxed text-charcoal text-center font-normal">
+                    Hail Mary, full of grace, the Lord is with thee; blessed art thou among women, and blessed is the fruit of thy womb, Jesus.
+                </p>
+</div>
+</div>
+<div class="flex items-center justify-between mt-2 gap-3">
+<button class="w-14 h-14 rounded-2xl bg-stone-50 border border-stone-100 flex items-center justify-center hover:bg-stone-100 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-stone-400">chevron_left</span>
+</button>
+<button class="flex-1 h-14 rounded-2xl bg-primary text-white font-bold text-base flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:opacity-90 active:scale-95 transition-all">
+                Next Bead
+                <span class="material-symbols-outlined text-xl">arrow_forward</span>
+</button>
+</div>
+<button class="text-stone-400 text-[10px] font-bold uppercase tracking-widest py-1 text-center hover:text-primary transition-colors">
+            View Meditation Text
+        </button>
+</div>
+</section>
+<div class="h-8 bg-white"></div>
+
+</body></html>

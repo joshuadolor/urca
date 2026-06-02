@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>The Holy Bible Reader</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#1a1a1a",
+                        "accent": "#555555",
+                        "background-light": "#ffffff",
+                        "border-light": "#e5e5e5",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"],
+                        "serif": ["Lora", "serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        body {
+            -webkit-tap-highlight-color: transparent;
+            background-color: #f8f8f8;
+        }
+        .bible-text {
+            line-height: 1.9;
+        }
+        .verse-num {
+            font-size: 0.75rem;
+            vertical-align: baseline;
+            margin-right: 6px;
+            font-weight: 600;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px) saturate(180%);
+            background-color: rgba(255, 255, 255, 0.85);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="font-display text-slate-900 antialiased">
+<div class="relative flex h-screen w-full flex-col overflow-hidden max-w-[430px] mx-auto bg-background-light shadow-2xl border-x border-slate-100">
+<header class="sticky top-0 z-20 flex items-center justify-between px-4 py-3 ios-blur border-b border-slate-100">
+<button class="flex items-center justify-center p-2 rounded-full active:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-900 text-xl">arrow_back_ios_new</span>
+</button>
+<div class="flex flex-col items-center cursor-pointer">
+<div class="flex items-center gap-0.5">
+<h1 class="text-[17px] font-semibold tracking-tight text-black">John 1</h1>
+<span class="material-symbols-outlined text-lg text-slate-400">expand_more</span>
+</div>
+<p class="text-[9px] uppercase tracking-[0.15em] text-slate-400 font-bold -mt-0.5">The Gospels</p>
+</div>
+<button class="flex items-center justify-center p-2 rounded-full active:bg-slate-100 transition-colors">
+<span class="material-symbols-outlined text-slate-900">text_fields</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto px-7 py-10 pb-40 scroll-smooth">
+<article class="font-serif max-w-prose mx-auto">
+<h2 class="text-3xl font-bold mb-10 text-black leading-tight tracking-tight">The Word Became Flesh</h2>
+<div class="bible-text text-[19px] space-y-7 text-neutral-900">
+<p>
+<span class="verse-num font-display text-neutral-400">1</span>In the beginning was the Word, and the Word was with God, and the Word was God. 
+                    <span class="verse-num font-display text-neutral-400">2</span>He was with God in the beginning. 
+                    <span class="verse-num font-display text-neutral-400">3</span>Through him all things were made; without him nothing was made that has been made. 
+                    <span class="verse-num font-display text-neutral-400">4</span>In him was life, and that life was the light of all mankind. 
+                    <span class="verse-num font-display text-neutral-400">5</span>The light shines in the darkness, and the darkness has not overcome it.
+                </p>
+<p>
+<span class="verse-num font-display text-neutral-400">6</span>There was a man sent from God whose name was John. 
+                    <span class="verse-num font-display text-neutral-400">7</span>He came as a witness to testify concerning that light, so that through him all might believe. 
+                    <span class="verse-num font-display text-neutral-400">8</span>He himself was not the light; he came only as a witness to the light.
+                </p>
+<p class="bg-yellow-50/80 border-l border-yellow-200 py-3 px-4 -mx-4 rounded-sm">
+<span class="verse-num font-display text-yellow-600">9</span>The true light that gives light to everyone was coming into the world.
+                </p>
+<p>
+<span class="verse-num font-display text-neutral-400">10</span>He was in the world, and though the world was made through him, the world did not recognize him. 
+                    <span class="verse-num font-display text-neutral-400">11</span>He came to that which was his own, but his own did not receive him. 
+                    <span class="verse-num font-display text-neutral-400">12</span>Yet to all who did receive him, to those who believed in his name, he gave the right to become children of God.
+                </p>
+</div>
+<div class="mt-16 flex items-center justify-between pt-8 border-t border-slate-100">
+<button class="flex items-center gap-1 text-[13px] font-semibold text-slate-400 uppercase tracking-widest">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+                    Luke 24
+                </button>
+<button class="flex items-center gap-1 text-[13px] font-bold text-black uppercase tracking-widest">
+                    John 2
+                    <span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</article>
+</main>
+<div class="absolute bottom-28 left-1/2 -translate-x-1/2 flex items-center bg-white border border-slate-200 px-1 py-1 rounded-full shadow-lg">
+<button class="p-3.5 text-slate-900 active:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[22px]">edit_note</span>
+</button>
+<div class="w-px h-5 bg-slate-100"></div>
+<button class="p-3.5 text-slate-900 active:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[22px]">bookmark</span>
+</button>
+<div class="w-px h-5 bg-slate-100"></div>
+<button class="p-3.5 text-slate-900 active:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[22px]">ios_share</span>
+</button>
+<div class="w-px h-5 bg-slate-100"></div>
+<button class="p-3.5 text-slate-900 active:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined text-[22px]">headphones</span>
+</button>
+</div>
+<nav class="mt-auto flex border-t border-slate-100 ios-blur px-4 pb-8 pt-3">
+<a class="flex flex-1 flex-col items-center gap-1 text-black" href="#">
+<span class="material-symbols-outlined fill-1">menu_book</span>
+<p class="text-[10px] font-semibold tracking-wide">Read</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">favorite</span>
+<p class="text-[10px] font-medium tracking-wide">Pray</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">auto_stories</span>
+<p class="text-[10px] font-medium tracking-wide">Learn</p>
+</a>
+<a class="flex flex-1 flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined">person</span>
+<p class="text-[10px] font-medium tracking-wide">Profile</p>
+</a>
+</nav>
+<div class="absolute bottom-1.5 left-1/2 -translate-x-1/2 w-32 h-[5px] bg-slate-200 rounded-full"></div>
+</div>
+
+</body></html>

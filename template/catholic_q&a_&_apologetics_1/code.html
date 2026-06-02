@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Catholic Q&amp;A - Light Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#B8860B", // Dark Goldenrod
+                        "accent-gold": "#D4AF37", // Metallic Gold
+                        "soft-blue": "#F0F7FF",
+                        "bible-blue": "#2C5282",
+                        "ios-bg": "#F2F2F7",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "ios": "12px",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        :root {
+            --primary-gold: #B8860B;
+            --soft-blue-bg: #F0F7FF;
+            --soft-gold-bg: #FFF9E6;
+        }
+        body {
+            font-family: 'Lexend', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            background-color: #F2F2F7;
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .hide-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="text-slate-900 min-h-screen flex flex-col">
+<div class="h-12 bg-white/80 ios-blur sticky top-0 z-50"></div>
+<header class="sticky top-12 z-50 bg-white/80 ios-blur border-b border-slate-200">
+<div class="flex items-center justify-between px-4 py-3">
+<button class="flex items-center text-primary">
+<span class="material-symbols-outlined text-[28px]">chevron_left</span>
+<span class="text-base font-medium -ml-1">Learn</span>
+</button>
+<h1 class="text-[17px] font-semibold tracking-tight text-slate-900">Catholic Q&amp;A</h1>
+<button class="flex items-center justify-center w-8 h-8 rounded-full">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+</div>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<div class="px-4 py-4">
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-xl">search</span>
+</div>
+<input class="block w-full pl-10 pr-4 py-2 bg-slate-200/50 border-none rounded-ios focus:ring-2 focus:ring-primary/30 text-[16px] placeholder:text-slate-500" placeholder="Search apologetics..." type="text"/>
+</div>
+</div>
+<div class="flex gap-2 px-4 overflow-x-auto hide-scrollbar pb-4">
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-primary text-white text-[13px] font-semibold shadow-sm">All Topics</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-white text-slate-600 text-[13px] font-medium border border-slate-200 shadow-sm">The Eucharist</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-white text-slate-600 text-[13px] font-medium border border-slate-200 shadow-sm">Mary &amp; Saints</button>
+<button class="whitespace-nowrap px-4 py-1.5 rounded-full bg-white text-slate-600 text-[13px] font-medium border border-slate-200 shadow-sm">The Papacy</button>
+</div>
+<div class="px-5 pt-4 pb-3">
+<h2 class="text-[20px] font-bold text-slate-900">Common Questions</h2>
+<p class="text-[13px] text-slate-500 font-medium">Defending the Catholic Faith with Scripture</p>
+</div>
+<div class="px-4 space-y-3">
+<div class="bg-white rounded-ios overflow-hidden shadow-sm border border-slate-100">
+<div class="p-4 flex items-center justify-between bg-white">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-gold" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h3 class="text-[16px] font-semibold text-slate-900 leading-tight">Why do Catholics pray to Saints?</h3>
+</div>
+<span class="material-symbols-outlined text-slate-300">expand_less</span>
+</div>
+<div class="px-4 pb-5 pt-1 space-y-4">
+<p class="text-slate-600 leading-relaxed text-[15px]">
+                    We ask the Saints to intercede for us, just as we ask friends on earth. They are alive in Christ and part of the "cloud of witnesses" (Hebrews 12:1).
+                </p>
+<div class="bg-soft-blue border-l-4 border-blue-400 p-4 rounded-r-ios">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-symbols-outlined text-blue-600 text-sm">menu_book</span>
+<p class="text-[11px] font-bold text-blue-700 uppercase tracking-widest">Scripture Reference</p>
+</div>
+<p class="text-[14px] italic text-slate-700 leading-snug">
+                        "Therefore, since we are surrounded by so great a cloud of witnesses, let us rid ourselves of every burden and sin..."
+                        <span class="block mt-1 font-semibold text-blue-800">— Hebrews 12:1</span>
+</p>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-2.5 text-[13px] font-bold text-primary bg-primary/5 rounded-ios transition-colors">Copy Reference</button>
+<button class="flex-1 py-2.5 text-[13px] font-bold text-primary bg-primary/5 rounded-ios transition-colors">Share Answer</button>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-ios overflow-hidden shadow-sm border border-slate-100">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-gold" style="font-variation-settings: 'FILL' 1;">brightness_high</span>
+<h3 class="text-[16px] font-semibold text-slate-900 leading-tight">Is the Eucharist truly Jesus?</h3>
+</div>
+<span class="material-symbols-outlined text-slate-300">expand_more</span>
+</div>
+</div>
+<div class="bg-white rounded-ios overflow-hidden shadow-sm border border-slate-100">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-gold" style="font-variation-settings: 'FILL' 1;">shield</span>
+<h3 class="text-[16px] font-semibold text-slate-900 leading-tight">The Papacy in the Bible?</h3>
+</div>
+<span class="material-symbols-outlined text-slate-300">expand_more</span>
+</div>
+</div>
+<div class="bg-white rounded-ios overflow-hidden shadow-sm border border-slate-100">
+<div class="p-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-gold" style="font-variation-settings: 'FILL' 1;">confirmation_number</span>
+<h3 class="text-[16px] font-semibold text-slate-900 leading-tight">Why confess to a Priest?</h3>
+</div>
+<span class="material-symbols-outlined text-slate-300">expand_more</span>
+</div>
+</div>
+</div>
+<div class="mx-4 mt-8 p-6 rounded-[20px] bg-white border border-accent-gold/20 shadow-lg shadow-primary/5 relative overflow-hidden">
+<div class="relative z-10">
+<div class="w-12 h-12 bg-primary/10 rounded-full flex items-center justify-center mb-4">
+<span class="material-symbols-outlined text-primary text-2xl" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<h4 class="text-[18px] font-bold text-slate-900 mb-1">Deepen Your Study</h4>
+<p class="text-[14px] text-slate-500 mb-5 leading-relaxed">Submit a question to our apologetics team or explore our recommended reading list.</p>
+<div class="flex flex-col gap-2">
+<button class="w-full py-3 bg-primary text-white rounded-ios text-[15px] font-bold shadow-md shadow-primary/20">Ask a Question</button>
+</div>
+</div>
+<span class="material-symbols-outlined absolute -bottom-6 -right-6 text-primary/5 text-[160px] pointer-events-none select-none">temple_buddhist</span>
+</div>
+</main>
+<nav class="fixed bottom-0 left-0 right-0 z-50 bg-white/90 ios-blur border-t border-slate-200 px-6 pb-8 pt-2">
+<div class="flex items-center justify-between">
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined text-[26px]">home</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Pray</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined text-[26px]">calendar_today</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Daily</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-primary" href="#">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Learn</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-slate-400" href="#">
+<span class="material-symbols-outlined text-[26px]">account_circle</span>
+<span class="text-[10px] font-medium uppercase tracking-tighter">Me</span>
+</a>
+</div>
+</nav>
+
+</body></html>

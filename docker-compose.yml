@@ -1,0 +1,23 @@
+# URCA API only — mobile clients connect from Expo/devices using EXPO_PUBLIC_API_URL.
+# All secrets and URLs live in the repo root `.env` (see `.env.example`).
+services:
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "${API_PORT:-8020}:3000"
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      FAQ_CONTENT_PATH: /app/data/faqContent.json
+      FEEDBACK_STORE_PATH: /app/data/feedbackSubmissions.json
+    volumes:
+      - urca_api_data:/app/data
+      # Mount admin UI from host so /admin updates without rebuilding the image
+      - ./backend/public/admin:/app/public/admin:ro
+
+volumes:
+  urca_api_data:

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Catholic Home Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#B8860B", // Deep Gold
+                        "gold-accent": "#D4AF37",
+                        "cream": "#FAF9F6",
+                        "soft-cream": "#FDFCF0",
+                        "app-bg": "#FFFFFF",
+                        "text-main": "#2D2D2D",
+                        "text-muted": "#6B7280",
+                    },
+                    fontFamily: {
+                        "display": ["Lexend", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer base {
+            body {
+                font-family: 'Lexend', sans-serif;
+                -webkit-tap-highlight-color: transparent;
+                background-color: theme('colors.app-bg');
+                color: theme('colors.text-main');
+            }
+        }
+        .ios-blur {
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #B8860B 100%);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="min-h-screen flex flex-col">
+<header class="sticky top-0 z-50 bg-white/80 ios-blur px-6 py-4 flex items-center justify-between border-b border-cream">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-soft-cream flex items-center justify-center border border-gold-accent/20">
+<span class="material-symbols-outlined text-gold-accent text-2xl">church</span>
+</div>
+<div>
+<p class="text-[10px] font-bold text-gold-accent uppercase tracking-[0.2em]">Ordinary Time</p>
+<h1 class="text-lg font-bold text-text-main">Catholic Home</h1>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center hover:bg-cream transition-colors text-text-muted">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+</header>
+<main class="flex-1 overflow-y-auto pb-32">
+<div class="px-4 pt-6">
+<div class="relative h-[420px] w-full rounded-2xl overflow-hidden shadow-sm group">
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/10 to-transparent z-10"></div>
+<img alt="Sacred nature landscape" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw5Bi5XKhUmLIPFvicgu02fxcnQgKL8fNLSLqv3jWQoRx7P1Fsh51-iOuIvIwdG7adqxB-lU707AR51xZfroH2cWT8-QDXa3I2S3r_SVZzjDfg7gNpLLSwiMALP58YdA_j2VGfBYotU0ahZXarbotNeG-pmv_JuPm6iq5wdHs6t6e-5feWMP14lgUDCrHVH6aw5IFxvuiLNB2z3rQq1vnOxXWUEBWuZl1_JD8rqwSTS9jl4fhPSAgZkFEvw45i7SdgPbL5_AT2t0hO"/>
+<div class="absolute inset-0 z-20 flex flex-col justify-end p-8">
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined text-gold-accent text-lg">auto_awesome</span>
+<span class="text-white/90 font-semibold text-xs uppercase tracking-widest">Verse of the Day</span>
+</div>
+<blockquote class="text-white text-2xl font-medium leading-tight mb-3">
+                    "I am the way and the truth and the life. No one comes to the Father except through me."
+                </blockquote>
+<cite class="text-white/70 text-sm not-italic font-light">— John 14:6</cite>
+</div>
+</div>
+</div>
+<div class="px-4 mt-6">
+<button class="w-full gold-gradient text-white p-6 rounded-2xl flex items-center justify-between shadow-lg shadow-gold-accent/20 transition-all active:scale-[0.98]">
+<div class="flex items-center gap-4">
+<div class="bg-white/20 p-2.5 rounded-xl">
+<span class="material-symbols-outlined text-2xl fill-0">prayer_times</span>
+</div>
+<div class="text-left">
+<p class="font-bold text-lg">Start Daily Rosary</p>
+<p class="text-white/80 text-xs font-medium uppercase tracking-wider">Sorrowful Mysteries (Tuesday)</p>
+</div>
+</div>
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+<div class="px-4 mt-8">
+<div class="flex items-center justify-between mb-4 px-1">
+<h2 class="text-lg font-bold text-text-main flex items-center gap-2">
+<span class="material-symbols-outlined text-gold-accent">menu_book</span> Today's Gospel
+            </h2>
+<a class="text-gold-accent text-xs font-bold uppercase tracking-wider" href="#">Read Full</a>
+</div>
+<div class="bg-soft-cream border border-gold-accent/10 rounded-2xl p-6 shadow-sm">
+<div class="inline-block px-2 py-1 bg-white rounded-md border border-gold-accent/20 mb-4">
+<p class="text-gold-accent font-bold text-[10px] uppercase tracking-tighter">Mark 10:17-27</p>
+</div>
+<p class="text-text-main leading-relaxed italic mb-6 text-lg font-light">
+                "Jesus looked at them and said, 'With man this is impossible, but not with God; all things are possible with God.'"
+            </p>
+<div class="flex gap-3">
+<button class="flex-1 bg-white border border-gold-accent/10 py-3 rounded-xl text-sm font-bold text-text-main flex items-center justify-center gap-2 shadow-sm active:bg-cream/50">
+<span class="material-symbols-outlined text-gold-accent text-xl">volume_up</span> Listen
+                </button>
+<button class="flex-1 bg-white border border-gold-accent/10 py-3 rounded-xl text-sm font-bold text-text-main flex items-center justify-center gap-2 shadow-sm active:bg-cream/50">
+<span class="material-symbols-outlined text-gold-accent text-xl">edit_note</span> Reflect
+                </button>
+</div>
+</div>
+</div>
+<div class="px-4 mt-8">
+<div class="bg-white border border-cream rounded-2xl overflow-hidden flex shadow-sm ring-1 ring-gold-accent/5">
+<div class="w-[120px] relative h-44">
+<img alt="Saint Francis of Assisi" class="absolute inset-0 w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBvOxcGNzwftx_7WzX6Pe4Op5RId0mSxjw6MXkFB_5AxbkWofMijmpE89fm4UBM1VhafwpnrOPWxCz0B1uLebGM70KcweDq0smOSVObrVHj39l66BASiF6_bJT3upiTRzeoryUut95hhqSg7kYzqC6eIHI_ENlvp2nxT7MqnofXZfn42ySMH9qm2j6DugfElno-TDZPzQOfqudXW8S2mAO4rXrAWbMhBRMf1ip7bB59w7CE2wRBfd6GK4OdS3CjBgdYX6edeenLVWBQ"/>
+</div>
+<div class="flex-1 p-5 flex flex-col justify-center bg-soft-cream/30">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2 py-0.5 bg-gold-accent/10 text-gold-accent text-[9px] font-bold rounded uppercase tracking-widest">Feast Day</span>
+</div>
+<h3 class="text-lg font-bold text-text-main mb-1">Saint Francis of Assisi</h3>
+<p class="text-text-muted text-[11px] mb-4 font-medium uppercase tracking-tight">Patron Saint of Animals</p>
+<button class="text-gold-accent text-xs font-bold flex items-center gap-1 hover:gap-2 transition-all">
+                    LEARN HIS STORY <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-8 mt-12 mb-8 text-center">
+<div class="py-10 border-y border-gold-accent/10">
+<span class="material-symbols-outlined text-gold-accent/30 text-5xl mb-4">format_quote</span>
+<p class="text-xl font-light leading-relaxed text-text-main italic">
+                "Pray, hope, and don't worry. Worry is useless. God is merciful and will hear your prayer."
+            </p>
+<p class="mt-6 font-bold text-[10px] tracking-[0.3em] uppercase text-gold-accent">— St. Padre Pio</p>
+</div>
+</div>
+</main>
+<nav class="fixed bottom-0 w-full bg-white/90 ios-blur border-t border-cream px-2 pb-8 pt-3 z-50">
+<div class="max-w-md mx-auto flex justify-around items-center">
+<a class="flex flex-col items-center gap-1 text-gold-accent" href="#">
+<span class="material-symbols-outlined text-[28px] fill-1">home</span>
+<span class="text-[10px] font-bold">Home</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-muted hover:text-gold-accent transition-colors" href="#">
+<span class="material-symbols-outlined text-[28px]">menu_book</span>
+<span class="text-[10px] font-bold">Bible</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-muted hover:text-gold-accent transition-colors" href="#">
+<span class="material-symbols-outlined text-[28px]">prayer_times</span>
+<span class="text-[10px] font-bold">Prayers</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-muted hover:text-gold-accent transition-colors" href="#">
+<span class="material-symbols-outlined text-[28px]">school</span>
+<span class="text-[10px] font-bold">Learn</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-text-muted hover:text-gold-accent transition-colors" href="#">
+<span class="material-symbols-outlined text-[28px]">person</span>
+<span class="text-[10px] font-bold">Profile</span>
+</a>
+</div>
+</nav>
+
+</body></html>
