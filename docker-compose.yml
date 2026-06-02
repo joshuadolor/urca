@@ -12,6 +12,8 @@ services:
     environment:
       NODE_ENV: production
       PORT: 3000
+      # Local Docker dev: Expo prefetch + calendar sync exceed the production default cap.
+      RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-2000}
       FAQ_CONTENT_PATH: /app/data/faqContent.json
       FEEDBACK_STORE_PATH: /app/data/feedbackSubmissions.json
     volumes:

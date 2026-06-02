@@ -2,7 +2,8 @@
  * Terms of use — draft for engineering; replace with counsel-approved text before launch.
  */
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
+import { ThemedScrollView } from '../../src/components/ThemedScrollView';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { ScreenBackButton } from '../../src/components/ScreenBackButton';
@@ -16,7 +17,7 @@ export default function TermsScreen() {
         <ScreenBackButton onPress={() => router.back()} className="mr-2 justify-center py-1 active:opacity-70" />
         <Text style={[styles.headerTitle, { color: theme.text }]}>Terms of use</Text>
       </View>
-      <ScrollView contentContainerStyle={styles.scroll} accessibilityRole="text">
+      <ThemedScrollView contentContainerStyle={styles.scroll} accessibilityRole="text">
         <Text style={[styles.draft, { color: theme.primary }]}>Draft — not final</Text>
         <Text style={[styles.p, { color: theme.text }]}>
           This screen is a placeholder. Before public release, add terms of use covering: acceptable use,
@@ -28,7 +29,7 @@ export default function TermsScreen() {
           Prayer texts and Bible translations are provided for personal devotion. Attribution for each
           translation is shown in the app. URCA does not claim ecclesiastical authority.
         </Text>
-      </ScrollView>
+      </ThemedScrollView>
     </SafeAreaView>
   );
 }

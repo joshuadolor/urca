@@ -1,0 +1,61 @@
+---
+description: Keep Expo route screens thin; put logic and UI in feature modules under src/
+globs: mobile/app/**/*.js,mobile/src/features/**/*
+alwaysApply: false
+---
+
+# Mobile screen structure (URCA)
+
+## When a screen file grows large (~250+ lines)
+
+Split by responsibility. Do **not** keep growing a single `app/(app)/*.js` file.
+
+### Target layout
+
+```
+mobile/app/(app)/feature.js          # Route only: compose layout + wire hook (~80–120 lines)
+mobile/src/features/feature/
+  useFeatureSession.js               # State, effects, API, handlers, derived data
+  featureLayout.js                   # Pure layout/math (optional)
+  FeatureHeader.js                   # Presentational sections
+  FeaturePanel.js
+  FeatureSomeModal.js
+```
+
+### Route file (`app/(app)/…`)
+
+- Default export screen component only
+- `useWindowDimensions` / safe area if needed for layout
+- One feature hook: `const session = useFeatureSession()`
+- `useMemo` for expensive pure layout when applicable
+- Compose child components; pass props down
+- Shared chrome: `BottomNav`, `ScreenBackButton` stay at route or in header component
+
+### Custom hook (`use*Session.js`)
+
+- All `useState`, `useEffect`, `useCallback`, `useRef`
+- Data loading, persistence, speech, navigation side effects
+- Derived values (labels, progress strings, flags)
+- Return a flat object of state + handlers for the route
+
+### Presentational components
+
+- No fetching or AsyncStorage in leaf components
+- NativeWind `className` + `cn()` for styling
+- Reuse `src/components/` (e.g. `ChevronIcon`, `ThemedScrollView`)
+- Keep testIDs on interactive elements used in Maestro flows
+
+### Pure helpers
+
+- Bead geometry, sizing, formatting → `*Layout.js` or `src/lib/`
+- No React imports
+
+### Reference implementation
+
+Rosary: `mobile/app/(app)/rosary.js` + `mobile/src/features/rosary/`
+
+### Do not
+
+- Duplicate business rules in both route and hook
+- Add new logic only in the route file when a feature folder already exists
+- Split into dozens of one-off files; group by UI region or concern (header, ring, panel, modals)

@@ -16,6 +16,8 @@ const SEED = require('../data/liturgicalCalendarSeed.json');
 const STORAGE_KEY = (year) => `urca_lit_cal_v1_${year}`;
 /** Short delay so first paint uses seed/disk; then network refresh without blocking launch. */
 const INITIAL_SYNC_DELAY_MS = 400;
+/** Avoid hammering the API on HMR remounts and tab revisits. */
+const SYNC_TTL_MS = 30 * 60 * 1000;
 
 async function readDiskYear(year) {
   try {
@@ -55,6 +57,7 @@ const LiturgicalCalendarContext = createContext(null);
 export function LiturgicalCalendarProvider({ children }) {
   const [cache, setCache] = useState({});
   const syncingRef = useRef(false);
+  const lastSyncedAtRef = useRef(0);
 
   const mergeYear = useCallback((year, payload) => {
     setCache((c) => ({ ...c, [year]: payload }));
@@ -82,11 +85,14 @@ export function LiturgicalCalendarProvider({ children }) {
   );
 
   const syncYears = useCallback(
-    async (years) => {
+    async (years, { force = false } = {}) => {
+      const unique = [...new Set(years.filter((n) => Number.isFinite(n)))];
+      if (!unique.length) return;
+      if (!force && Date.now() - lastSyncedAtRef.current < SYNC_TTL_MS) return;
       if (syncingRef.current) return;
       syncingRef.current = true;
       try {
-        for (const y of years) {
+        for (const y of unique) {
           try {
             const data = await fetchYearNetwork(y);
             await writeDiskYear(y, data);
@@ -95,6 +101,7 @@ export function LiturgicalCalendarProvider({ children }) {
             /* offline or error — keep seed/disk */
           }
         }
+        lastSyncedAtRef.current = Date.now();
       } finally {
         syncingRef.current = false;
       }

@@ -6,7 +6,6 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   Pressable,
   TextInput,
@@ -15,6 +14,7 @@ import {
   Platform,
   KeyboardAvoidingView,
 } from 'react-native';
+import { ThemedScrollView } from '../../src/components/ThemedScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { router } from 'expo-router';
@@ -133,7 +133,7 @@ export default function FeedbackScreen() {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
       >
-        <ScrollView
+        <ThemedScrollView
           style={styles.scroll}
           contentContainerStyle={styles.scrollContent}
           keyboardShouldPersistTaps="handled"
@@ -220,7 +220,7 @@ export default function FeedbackScreen() {
               <Text style={styles.sendBtnText}>Send</Text>
             )}
           </TouchableOpacity>
-        </ScrollView>
+        </ThemedScrollView>
       </KeyboardAvoidingView>
     </SafeAreaView>
   );

@@ -2,7 +2,8 @@
  * Privacy — draft for engineering; replace with counsel-approved policy before launch.
  */
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
+import { ThemedScrollView } from '../../src/components/ThemedScrollView';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { ScreenBackButton } from '../../src/components/ScreenBackButton';
@@ -16,7 +17,7 @@ export default function PrivacyScreen() {
         <ScreenBackButton onPress={() => router.back()} className="mr-2 justify-center py-1 active:opacity-70" />
         <Text style={[styles.headerTitle, { color: theme.text }]}>Privacy</Text>
       </View>
-      <ScrollView contentContainerStyle={styles.scroll} accessibilityRole="text">
+      <ThemedScrollView contentContainerStyle={styles.scroll} accessibilityRole="text">
         <Text style={[styles.draft, { color: theme.primary }]}>Draft — not final</Text>
         <Text style={[styles.p, { color: theme.text }]}>
           This screen is a placeholder. Before public release, replace this content with a privacy policy
@@ -34,7 +35,7 @@ export default function PrivacyScreen() {
         <Text style={[styles.p, { color: theme.textSecondary }]}>
           Add a support email or web form URL here for privacy requests.
         </Text>
-      </ScrollView>
+      </ThemedScrollView>
     </SafeAreaView>
   );
 }

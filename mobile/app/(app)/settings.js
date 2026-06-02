@@ -6,10 +6,10 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   SafeAreaView,
 } from 'react-native';
+import { ThemedScrollView } from '../../src/components/ThemedScrollView';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { useSettings } from '../../src/context/SettingsContext';
@@ -34,7 +34,7 @@ export default function Settings() {
         <ScreenBackButton onPress={() => router.back()} className="mr-2 justify-center py-1 active:opacity-70" />
         <Text style={[styles.headerTitle, { color: theme.text }]}>Settings</Text>
       </View>
-      <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
+      <ThemedScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
         <View style={styles.section}>
           <Text style={[styles.sectionTitle, { color: theme.textSecondary }]}>Appearance</Text>
           <View style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}>
@@ -108,7 +108,7 @@ export default function Settings() {
           </Text>
         </View>
         <View style={styles.bottomPad} />
-      </ScrollView>
+      </ThemedScrollView>
       <BottomNav activeTab="profile" />
     </SafeAreaView>
   );

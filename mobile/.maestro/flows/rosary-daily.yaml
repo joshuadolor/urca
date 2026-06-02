@@ -16,10 +16,12 @@ appId: com.urca.app
     timeout: 5000
 - assertVisible:
     text: "Next Bead"
-- tapOn:
-    id: "rosary-next-bead"
-- assertVisible:
-    text: "Next Bead"
+# Opening prayers have no mystery meditation — advance to the first decade
+- repeat:
+    times: 7
+    commands:
+      - tapOn:
+          id: "rosary-next-bead"
 - tapOn:
     id: "rosary-view-meditation"
 - assertVisible:

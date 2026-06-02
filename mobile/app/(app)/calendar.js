@@ -3,7 +3,8 @@
  * refreshes from API in the background when online (see LiturgicalCalendarProvider).
  */
 import React, { useState, useMemo, useCallback, useEffect } from 'react';
-import { View, Text, StyleSheet, ScrollView } from 'react-native';
+import { View, Text, StyleSheet } from 'react-native';
+import { ThemedScrollView } from '../../src/components/ThemedScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Calendar } from 'react-native-calendars';
 import { useTheme } from '../../src/context/ThemeContext';
@@ -28,7 +29,7 @@ function rankColor(rank, primary, muted) {
 
 export default function CalendarScreen() {
   const { theme } = useTheme();
-  const { getPayload, ensureYear, syncYears } = useLiturgicalCalendar();
+  const { getPayload, ensureYear } = useLiturgicalCalendar();
   const now = new Date();
   const [current, setCurrent] = useState(
     `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-01`
@@ -88,10 +89,9 @@ export default function CalendarScreen() {
       ensureYear(year);
       ensureYear(year - 1);
       ensureYear(year + 1);
-      syncYears([year - 1, year, year + 1]);
       setCurrent(`${month.year}-${String(month.month).padStart(2, '0')}-01`);
     },
-    [ensureYear, syncYears]
+    [ensureYear]
   );
 
   const calTheme = {
@@ -134,7 +134,7 @@ export default function CalendarScreen() {
         <LegendDot color="#c2410c" label="Feast" textColor={theme.textSecondary} />
         <LegendDot color="#64748b" label="Memorial" textColor={theme.textSecondary} />
       </View>
-      <ScrollView style={styles.list} contentContainerStyle={styles.listContent}>
+      <ThemedScrollView style={styles.list} contentContainerStyle={styles.listContent}>
         <Text style={[styles.listTitle, { color: theme.text }]}>
           {selected}
         </Text>
@@ -154,7 +154,7 @@ export default function CalendarScreen() {
             </View>
           ))
         )}
-      </ScrollView>
+      </ThemedScrollView>
       <BottomNav activeTab="calendar" />
     </SafeAreaView>
   );

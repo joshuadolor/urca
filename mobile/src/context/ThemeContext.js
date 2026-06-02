@@ -1,5 +1,5 @@
-import React, { createContext, useContext } from 'react';
-import { View, useColorScheme } from 'react-native';
+import React, { createContext, useContext, useEffect } from 'react';
+import { View, useColorScheme, Platform } from 'react-native';
 import { getTheme } from '../theme/colors';
 import { useSettings } from './SettingsContext';
 import { cn } from '../lib/cn';
@@ -15,6 +15,12 @@ export function ThemeProvider({ children }) {
       ? settings.themePreference
       : (systemScheme ?? 'light');
   const theme = getTheme(colorScheme);
+
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof document === 'undefined') return;
+    document.documentElement.classList.toggle('dark', colorScheme === 'dark');
+  }, [colorScheme]);
+
   return (
     <ThemeContext.Provider value={{ colorScheme, theme }}>
       <View className={cn('flex-1 bg-background-light dark:bg-background-dark', colorScheme === 'dark' && 'dark')}>

@@ -7,10 +7,10 @@ import {
   Text,
   StyleSheet,
   TouchableOpacity,
-  ScrollView,
   ActivityIndicator,
   SafeAreaView,
 } from 'react-native';
+import { ThemedScrollView } from '../../src/components/ThemedScrollView';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { bibleApi } from '../../src/api/client';
@@ -90,7 +90,7 @@ export default function BibleScreen() {
           </Text>
           <View style={styles.backBtn} />
         </View>
-        <ScrollView style={styles.scroll} contentContainerStyle={styles.chapterContent}>
+        <ThemedScrollView style={styles.scroll} contentContainerStyle={styles.chapterContent}>
           <Text style={[styles.translationBadge, { color: theme.primary }]}>{translation}</Text>
           {chapter.title ? (
             <Text style={[styles.chapterTitle, { color: theme.text }]}>{chapter.title}</Text>
@@ -102,7 +102,7 @@ export default function BibleScreen() {
             </Text>
           ))}
           <AttributionFooter theme={theme} translation={translation} />
-        </ScrollView>
+        </ThemedScrollView>
         <BottomNav activeTab="bible" />
       </SafeAreaView>
     );
@@ -129,7 +129,7 @@ export default function BibleScreen() {
             <ActivityIndicator size="large" color={colors.primary} accessibilityLabel="Loading chapter" />
           </View>
         ) : (
-          <ScrollView contentContainerStyle={styles.chapterList}>
+          <ThemedScrollView contentContainerStyle={styles.chapterList}>
             {chapterError ? (
               <View style={[styles.chapterErrorBanner, { backgroundColor: `${colors.primary}12`, borderColor: theme.border }]}>
                 <Text style={[styles.chapterErrorText, { color: theme.text }]}>{chapterError}</Text>
@@ -151,7 +151,7 @@ export default function BibleScreen() {
               </TouchableOpacity>
             ))}
             <AttributionFooter theme={theme} translation="World English Bible" />
-          </ScrollView>
+          </ThemedScrollView>
         )}
         <BottomNav activeTab="bible" />
       </SafeAreaView>
@@ -183,7 +183,7 @@ export default function BibleScreen() {
           </TouchableOpacity>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={styles.bookList}>
+        <ThemedScrollView contentContainerStyle={styles.bookList}>
           <Text style={[styles.translationBadge, { color: theme.primary, alignSelf: 'flex-start', marginBottom: 12 }]}>
             World English Bible (public domain)
           </Text>
@@ -201,7 +201,7 @@ export default function BibleScreen() {
             </TouchableOpacity>
           ))}
           <AttributionFooter theme={theme} translation="World English Bible" />
-        </ScrollView>
+        </ThemedScrollView>
       )}
       <BottomNav activeTab="bible" />
     </SafeAreaView>

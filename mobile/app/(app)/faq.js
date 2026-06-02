@@ -6,10 +6,10 @@ import {
   View,
   Text,
   Pressable,
-  ScrollView,
   ActivityIndicator,
   Share,
 } from 'react-native';
+import { ThemedScrollView } from '../../src/components/ThemedScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
@@ -143,7 +143,7 @@ export default function FaqScreen() {
         </View>
       ) : (
         <>
-          <ScrollView
+          <ThemedScrollView
             className="flex-1"
             contentContainerClassName="pb-[100px]"
             showsVerticalScrollIndicator={false}
@@ -155,7 +155,7 @@ export default function FaqScreen() {
               </Text>
             </View>
             <View className="py-3">
-              <ScrollView
+              <ThemedScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
                 contentContainerClassName="flex-row gap-2 px-4"
@@ -184,7 +184,7 @@ export default function FaqScreen() {
                     </Pressable>
                   );
                 })}
-              </ScrollView>
+              </ThemedScrollView>
             </View>
             {loading ? (
               <ActivityIndicator
@@ -262,7 +262,7 @@ export default function FaqScreen() {
                 })}
               </View>
             )}
-          </ScrollView>
+          </ThemedScrollView>
           <BottomNav activeTab="learn" />
         </>
       )}

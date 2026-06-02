@@ -3,7 +3,6 @@ import {
   View,
   Text,
   StyleSheet,
-  ScrollView,
   TouchableOpacity,
   ActivityIndicator,
   RefreshControl,
@@ -11,6 +10,7 @@ import {
   ImageBackground,
   Linking,
 } from 'react-native';
+import { ThemedScrollView } from '../../src/components/ThemedScrollView';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
@@ -130,7 +130,7 @@ export default function Home() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView
+      <ThemedScrollView
         style={styles.scroll}
         contentContainerStyle={styles.scrollContent}
         showsVerticalScrollIndicator={false}
@@ -239,7 +239,7 @@ export default function Home() {
           </View>
         </TouchableOpacity>
         <View style={styles.bottomPad} />
-      </ScrollView>
+      </ThemedScrollView>
 
       <BottomNav activeTab="home" />
     </SafeAreaView>

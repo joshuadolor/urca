@@ -63,6 +63,8 @@ const limiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: { success: false, message: 'Too many requests' },
+  /** Local dev / tests: Expo HMR and prefetch easily exceed production caps. */
+  skip: () => config.rateLimit.skip,
 });
 app.use('/api/', limiter);
 

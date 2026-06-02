@@ -90,12 +90,16 @@ module.exports = {
   ].filter(Boolean),
 
   /** Global /api rate limit (express-rate-limit). */
-  rateLimit: {
-    windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || String(15 * 60 * 1000), 10),
-    max: parseInt(
-      process.env.RATE_LIMIT_MAX ||
-        ((process.env.NODE_ENV || 'development') === 'production' ? '100' : '1000'),
-      10
-    ),
-  },
+  rateLimit: (() => {
+    const env = process.env.NODE_ENV || 'development';
+    const isProduction = env === 'production';
+    return {
+      windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || String(15 * 60 * 1000), 10),
+      max: parseInt(
+        process.env.RATE_LIMIT_MAX || (isProduction ? '500' : '10000'),
+        10
+      ),
+      skip: env === 'development' || env === 'test',
+    };
+  })(),
 };
