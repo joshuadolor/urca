@@ -12,6 +12,7 @@ import { RosaryBeadRing } from '../../src/features/rosary/RosaryBeadRing';
 import { RosaryProgressRow } from '../../src/features/rosary/RosaryProgressRow';
 import { RosaryPrayerPanel } from '../../src/features/rosary/RosaryPrayerPanel';
 import { RosaryMysteryInfoModal } from '../../src/features/rosary/RosaryMysteryInfoModal';
+import { RosaryPrayerInfoModal } from '../../src/features/rosary/RosaryPrayerInfoModal';
 import { RosaryMeditationModal } from '../../src/features/rosary/RosaryMeditationModal';
 
 export default function RosaryScreen() {
@@ -50,11 +51,13 @@ export default function RosaryScreen() {
           isCompact={isCompact}
           mystery={session.mystery}
           step={session.step}
+          stepIndex={session.stepIndex}
           showDecadeBeads={session.showDecadeBeads}
           showOpeningBeads={session.showOpeningBeads}
           activeBeadCount={session.activeBeadCount}
           openingActiveCount={session.openingActiveCount}
-          onMysteryPress={() => session.mystery && session.setMysteryInfoVisible(true)}
+          centerDiscTappable={session.centerDiscTappable}
+          onCenterDiscPress={session.handleCenterDiscPress}
           progressRow={
             session.showProgressRow ? (
               <RosaryProgressRow
@@ -74,8 +77,10 @@ export default function RosaryScreen() {
           isFirst={session.isFirst}
           isLast={session.isLast}
           hasMeditationContent={session.hasMeditationContent}
+          autoMode={session.autoMode}
           onPrev={session.handlePrev}
           onNext={session.handleNext}
+          onNextLongPress={session.handleNextLongPress}
           onViewMeditation={() => session.setMeditationVisible(true)}
         />
       </View>
@@ -84,6 +89,11 @@ export default function RosaryScreen() {
         visible={session.mysteryInfoVisible}
         mystery={session.mystery}
         onClose={() => session.setMysteryInfoVisible(false)}
+      />
+      <RosaryPrayerInfoModal
+        visible={session.prayerInfoVisible}
+        info={session.signOfCrossInfo}
+        onClose={() => session.setPrayerInfoVisible(false)}
       />
       <RosaryMeditationModal
         visible={session.meditationVisible}

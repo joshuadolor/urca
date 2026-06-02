@@ -13,13 +13,11 @@ const SPEECH_RATE = Platform.select({
 
 const SPEECH_LANGUAGE = 'en-US';
 
-export function formatPrayerForSpeech(prayerName, text) {
-  const body = String(text || '')
+export function formatPrayerForSpeech(text) {
+  return String(text || '')
     .replace(/\s*\n+\s*/g, '. ')
     .replace(/\s{2,}/g, ' ')
     .trim();
-  if (!body) return '';
-  return prayerName ? `${prayerName}. ${body}` : body;
 }
 
 export async function stopRosarySpeech() {
@@ -34,8 +32,8 @@ export async function stopRosarySpeech() {
  * Stop any queued speech, then read the prayer aloud.
  * Always call stop first — required on Android to avoid queueing over itself.
  */
-export async function speakRosaryPrayer(prayerName, text, callbacks = {}) {
-  const utterance = formatPrayerForSpeech(prayerName, text);
+export async function speakRosaryPrayer(text, callbacks = {}) {
+  const utterance = formatPrayerForSpeech(text);
   if (!utterance) return;
 
   await stopRosarySpeech();

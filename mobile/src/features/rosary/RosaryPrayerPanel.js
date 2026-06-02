@@ -14,8 +14,10 @@ export function RosaryPrayerPanel({
   isFirst,
   isLast,
   hasMeditationContent,
+  autoMode,
   onPrev,
   onNext,
+  onNextLongPress,
   onViewMeditation,
 }) {
   return (
@@ -71,23 +73,43 @@ export function RosaryPrayerPanel({
           <Pressable
             testID="rosary-next-bead"
             onPress={onNext}
+            onLongPress={onNextLongPress}
+            delayLongPress={450}
             disabled={isLast}
             className={cn(
-              'min-w-0 flex-1 flex-row items-center justify-center gap-0.5 rounded-2xl bg-rosary-fill dark:bg-rosary-fill-dark active:opacity-80',
-              isCompact ? 'h-12 rounded-[14px] px-3' : 'h-14 px-4',
-              isLast && 'opacity-60'
+              'min-w-0 flex-1 flex-row items-center justify-center gap-1 rounded-2xl bg-rosary-fill dark:bg-rosary-fill-dark active:opacity-80',
+              isCompact ? 'min-h-12 rounded-[14px] px-3 py-1.5' : 'min-h-14 px-4 py-2',
+              isLast && 'opacity-60',
+              autoMode && 'ring-2 ring-white/40'
             )}
+            accessibilityLabel={
+              isLast ? 'Done' : autoMode ? 'Auto mode on, tap to stop' : 'Next bead, hold for auto mode'
+            }
+            accessibilityHint={isLast ? undefined : 'Long press to read each prayer aloud and advance automatically'}
           >
-            <Text
-              className={cn(
-                'text-center font-bold text-white',
-                isCompact ? 'text-sm' : 'text-base'
-              )}
-              numberOfLines={1}
-            >
-              {isLast ? 'Done' : 'Next Bead'}
-            </Text>
-            {!isLast ? <ChevronIcon direction="right" size={isCompact ? 20 : 22} color="#ffffff" /> : null}
+            <View className="min-w-0 flex-1 items-center justify-center">
+              <Text
+                className={cn(
+                  'text-center font-bold text-white',
+                  isCompact ? 'text-sm' : 'text-base'
+                )}
+                numberOfLines={1}
+              >
+                {isLast ? 'Done' : autoMode ? 'Auto' : 'Next Bead'}
+              </Text>
+              {!isLast ? (
+                <Text
+                  className="mt-0.5 text-center font-medium text-white/80"
+                  style={{ fontSize: isCompact ? 9 : 10 }}
+                  numberOfLines={1}
+                >
+                  {autoMode ? 'Tap to stop' : 'Hold for auto'}
+                </Text>
+              ) : null}
+            </View>
+            {!isLast ? (
+              <ChevronIcon direction="right" size={isCompact ? 20 : 22} color="#ffffff" />
+            ) : null}
           </Pressable>
         </View>
         {hasMeditationContent ? (

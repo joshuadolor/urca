@@ -150,6 +150,22 @@ export const PRAYERS = [
   { id: 'concluding_prayer', name: 'Concluding Prayer', type: 'closing', order: 9, text: 'Let us pray: O God, whose Only Begotten Son, by his life, Death, and Resurrection, has purchased for us the rewards of eternal life, grant, we beseech thee, that while meditating on these mysteries of the most holy Rosary of the Blessed Virgin Mary, we may imitate what they contain and obtain what they promise, through the same Christ our Lord. Amen.' },
 ];
 
+/** About text for center-disc “tap for info” on Sign of the Cross steps. */
+export const SIGN_OF_THE_CROSS_INFO = {
+  id: 'sign_of_the_cross',
+  title: 'Sign of the Cross',
+  description:
+    'The Sign of the Cross is a short prayer in words and gesture that professes faith in the Holy Trinity—Father, Son, and Holy Spirit—and recalls the cross on which Christ won our salvation. Catholics use it to begin and end prayer, to receive a blessing, and to mark sacred moments in the day.',
+  howTo:
+    'With your right hand, touch your forehead as you say “In the name of the Father,” your chest at “and of the Son,” your left shoulder at “and of the Holy Spirit,” then your right shoulder (in the Latin custom) as you finish. End with “Amen.” Some Eastern Catholic and Orthodox Christians touch right shoulder before left; both customs honor the same prayer.',
+  inRosary:
+    'The rosary opens and closes with the Sign of the Cross. It gathers your attention, unites the decades with the Trinity, and reminds you that every Hail Mary and mystery is prayed in Christ’s name.',
+};
+
+export function getSignOfTheCrossInfo() {
+  return SIGN_OF_THE_CROSS_INFO;
+}
+
 const SET_IDS = ['joyful', 'sorrowful', 'glorious', 'luminous'];
 
 /**

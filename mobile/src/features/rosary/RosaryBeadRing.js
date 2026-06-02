@@ -1,23 +1,28 @@
-import React from 'react';
-import { View, Text, Pressable, ImageBackground } from 'react-native';
+import React, { useMemo } from 'react';
+import { View, Text, Pressable, ImageBackground, StyleSheet } from 'react-native';
 import { useTheme } from '../../context/ThemeContext';
 import { cn } from '../../lib/cn';
-
-const ROSARY_MEDITATION_IMAGE = require('../../../assets/annunciation.png');
+import { resolveRosaryCenterDisc } from './rosaryCenterDisc';
 
 export function RosaryBeadRing({
   layout,
   isCompact,
   mystery,
   step,
+  stepIndex,
   showDecadeBeads,
   showOpeningBeads,
   activeBeadCount,
   openingActiveCount,
-  onMysteryPress,
+  centerDiscTappable,
+  onCenterDiscPress,
   progressRow,
 }) {
   const { theme } = useTheme();
+  const centerDisc = useMemo(
+    () => resolveRosaryCenterDisc(step, stepIndex),
+    [step, stepIndex]
+  );
   const {
     beadSize,
     availableRingHeight,
@@ -26,6 +31,13 @@ export function RosaryBeadRing({
     decadeBeadPositions,
     openingBeadPositions,
   } = layout;
+
+  const discSize = cardMaxSize * 0.75;
+  const showMysteryOverlay =
+    mystery && (centerDisc.mode === 'meditation' || centerDisc.mode === 'mary');
+  const showPrayerOverlay = !mystery;
+  const overlayLight = centerDisc.mode === 'cross';
+  const showTapHint = centerDiscTappable && cardMaxSize >= 140;
 
   return (
     <View
@@ -74,10 +86,16 @@ export function RosaryBeadRing({
               />
             ))}
           <Pressable
-            disabled={!mystery}
-            onPress={onMysteryPress}
-            accessibilityRole={mystery ? 'button' : undefined}
-            accessibilityLabel={mystery ? `About ${mystery.name}` : undefined}
+            disabled={!centerDiscTappable}
+            onPress={onCenterDiscPress}
+            accessibilityRole={centerDiscTappable ? 'button' : undefined}
+            accessibilityLabel={
+              mystery
+                ? `About ${mystery.name}`
+                : centerDisc.mode === 'cross'
+                  ? 'About the Sign of the Cross'
+                  : undefined
+            }
             className="absolute items-center justify-center active:opacity-80"
             style={{
               width: cardMaxSize,
@@ -86,32 +104,50 @@ export function RosaryBeadRing({
               top: (ringWrapperSize - cardMaxSize) / 2,
             }}
           >
-            <View className="h-[75%] w-[75%] overflow-hidden rounded-full border-[6px] border-slate-200 dark:border-slate-700">
-              <View className="flex-1 overflow-hidden">
-                <ImageBackground
-                  source={ROSARY_MEDITATION_IMAGE}
-                  className="absolute inset-0"
-                  resizeMode="cover"
-                  accessibilityLabel="Meditation"
-                />
-                <View className="absolute inset-0 justify-center bg-black/50 p-5">
-                  {mystery ? (
-                    <>
-                      <Text
-                        className={cn(
-                          'text-center font-bold text-white',
-                          cardMaxSize < 150 ? 'text-[11px] leading-[14px]' : 'text-base'
-                        )}
-                      >
-                        {mystery.name}
-                      </Text>
-                      {cardMaxSize >= 140 && (
-                        <Text className="mt-1.5 text-center text-[9px] font-medium text-white/75">
-                          Tap for more info
-                        </Text>
+            <View
+              className="overflow-hidden rounded-full border-[6px] border-slate-200 dark:border-slate-700"
+              style={{ width: discSize, height: discSize }}
+            >
+              <ImageBackground
+                source={centerDisc.imageSource}
+                style={[
+                  styles.discFill,
+                  centerDisc.mode === 'cross' && { backgroundColor: theme.rosaryPrimary },
+                ]}
+                resizeMode={centerDisc.mode === 'cross' ? 'contain' : 'cover'}
+                imageStyle={centerDisc.mode === 'cross' ? styles.crossImagePadding : undefined}
+                accessibilityLabel={
+                  centerDisc.mode === 'cross'
+                    ? 'Sign of the Cross'
+                    : centerDisc.mode === 'mary'
+                      ? 'Blessed Virgin Mary'
+                      : 'Meditation'
+                }
+              />
+              <View
+                className={cn(
+                  'absolute inset-0 justify-center p-5',
+                  overlayLight ? 'bg-black/25' : 'bg-black/50'
+                )}
+              >
+                {showMysteryOverlay ? (
+                  <>
+                    <Text
+                      className={cn(
+                        'text-center font-bold text-white',
+                        cardMaxSize < 150 ? 'text-[11px] leading-[14px]' : 'text-base'
                       )}
-                    </>
-                  ) : (
+                    >
+                      {mystery.name}
+                    </Text>
+                    {showTapHint && (
+                      <Text className="mt-1.5 text-center text-[9px] font-medium text-white/75">
+                        Tap for more info
+                      </Text>
+                    )}
+                  </>
+                ) : showPrayerOverlay ? (
+                  <>
                     <Text
                       className={cn(
                         'text-center font-bold text-white',
@@ -121,8 +157,13 @@ export function RosaryBeadRing({
                     >
                       {step?.prayerName || '—'}
                     </Text>
-                  )}
-                </View>
+                    {showTapHint && centerDisc.mode === 'cross' && (
+                      <Text className="mt-1.5 text-center text-[9px] font-medium text-white/75">
+                        Tap for more info
+                      </Text>
+                    )}
+                  </>
+                ) : null}
               </View>
             </View>
           </Pressable>
@@ -132,3 +173,14 @@ export function RosaryBeadRing({
     </View>
   );
 }
+
+const styles = StyleSheet.create({
+  discFill: {
+    ...StyleSheet.absoluteFillObject,
+    width: '100%',
+    height: '100%',
+  },
+  crossImagePadding: {
+    margin: '14%',
+  },
+});
