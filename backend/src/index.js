@@ -26,7 +26,7 @@ const LOCAL_DEV_ORIGIN = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
 
 function isCorsOriginAllowed(origin) {
   if (!origin) return true;
-  if (config.frontendOrigins.includes(origin)) return true;
+  if (config.corsOrigins.includes(origin)) return true;
   return config.env === 'development' && LOCAL_DEV_ORIGIN.test(origin);
 }
 
@@ -36,7 +36,7 @@ app.use(
       if (isCorsOriginAllowed(origin)) {
         callback(null, true);
       } else {
-        callback(new Error(`CORS blocked for origin: ${origin}`));
+        callback(null, false);
       }
     },
     credentials: true,
@@ -58,8 +58,10 @@ app.use(
 );
 
 const limiter = rateLimit({
-  windowMs: 15 * 60 * 1000,
-  max: 100,
+  windowMs: config.rateLimit.windowMs,
+  max: config.rateLimit.max,
+  standardHeaders: true,
+  legacyHeaders: false,
   message: { success: false, message: 'Too many requests' },
 });
 app.use('/api/', limiter);

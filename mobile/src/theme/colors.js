@@ -3,10 +3,19 @@
  * Colors: primary, background-light/dark, gold. Typography: Lexend. Radius: lg, xl.
  */
 export const colors = {
+  /** Brand blue on light backgrounds */
   primary: '#135bec',
+  /** Lighter blue for text/icons on dark backgrounds (#101622) */
+  primaryOnDark: '#7eb0ff',
   backgroundLight: '#f6f6f8',
   backgroundDark: '#101622',
   gold: '#D4AF37',
+  /** Rosary screen accent (template wood tone) */
+  rosaryPrimary: '#8B5E3C',
+  /** Warm parchment for rosary labels on dark background (#101622) */
+  rosaryPrimaryOnDark: '#E0B88A',
+  /** Rosary beads / buttons on dark backgrounds */
+  rosaryFillOnDark: '#C48858',
   slate: {
     50: '#f8fafc',
     100: '#f1f5f9',
@@ -48,15 +57,15 @@ export const fontFamily = {
 
 export const getTheme = (colorScheme) => {
   const isDark = colorScheme === 'dark';
-  // Slightly lighter dark (slate-800) so screen isn't pitch black and content is visible
-  const darkBackground = colors.slate[800];
   return {
-    primary: colors.primary,
+    primary: isDark ? colors.primaryOnDark : colors.primary,
+    rosaryPrimary: isDark ? colors.rosaryPrimaryOnDark : colors.rosaryPrimary,
+    rosaryFill: isDark ? colors.rosaryFillOnDark : colors.rosaryPrimary,
     gold: colors.gold,
-    background: isDark ? darkBackground : colors.backgroundLight,
+    background: isDark ? colors.backgroundDark : colors.backgroundLight,
     text: isDark ? colors.slate[100] : colors.slate[900],
     textSecondary: isDark ? colors.slate[400] : colors.slate[500],
-    border: isDark ? colors.slate[800] : colors.slate[200],
+    border: isDark ? colors.slate[700] : colors.slate[200],
     card: isDark ? colors.slate[900] : '#ffffff',
     fontFamily,
     radius,

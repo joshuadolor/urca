@@ -15,11 +15,12 @@
       "bundleIdentifier": "com.urca.app"
     },
     "android": {
-      "package": "com.urca.app"
+      "package": "com.urca.app",
+      "usesCleartextTraffic": true
     },
     "web": {
       "bundler": "metro",
-      "output": "static"
+      "output": "single"
     },
     "plugins": ["expo-router", "expo-asset", "expo-font"]
   }

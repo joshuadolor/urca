@@ -1,4 +1,5 @@
 import { API_BASE_URL } from './config';
+import { formatApiError } from './formatApiError';
 
 async function request(path, options = {}) {
   const url = `${API_BASE_URL}${path}`;
@@ -6,7 +7,19 @@ async function request(path, options = {}) {
     'Content-Type': 'application/json',
     ...options.headers,
   };
-  const res = await fetch(url, { ...options, headers });
+  let res;
+  try {
+    res = await fetch(url, { ...options, headers });
+  } catch (networkErr) {
+    const err = new Error(
+      networkErr?.message === 'Network request failed'
+        ? `Cannot reach the API at ${API_BASE_URL}. Start the backend and check EXPO_PUBLIC_API_URL in the repo root .env.`
+        : networkErr?.message || 'Network error'
+    );
+    err.cause = networkErr;
+    err.isNetworkError = true;
+    throw err;
+  }
   let data = {};
   if (res.status !== 204) {
     const text = await res.text();
@@ -19,7 +32,7 @@ async function request(path, options = {}) {
     }
   }
   if (!res.ok) {
-    const err = new Error(data.message || 'Request failed');
+    const err = new Error(formatApiError(data));
     err.status = res.status;
     err.data = data;
     throw err;

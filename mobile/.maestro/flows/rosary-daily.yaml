@@ -27,6 +27,6 @@ appId: com.urca.app
 - tapOn:
     text: "Close"
 - tapOn:
-    id: "rosary-close"
+    text: "Home"
 - assertVisible:
     id: "home-rosary-cta"

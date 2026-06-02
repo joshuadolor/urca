@@ -2,10 +2,11 @@
  * Evening Examination of Conscience — placeholder (template: evening_examination_of_conscience_1).
  */
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, SafeAreaView } from 'react-native';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { BottomNav } from '../../src/components/BottomNav';
+import { ScreenBackButton } from '../../src/components/ScreenBackButton';
 import { fontFamily } from '../../src/theme/colors';
 
 export default function ExaminationScreen() {
@@ -13,9 +14,7 @@ export default function ExaminationScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]} edges={['top']}>
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={[styles.backText, { color: theme.primary }]}>‹ Back</Text>
-        </TouchableOpacity>
+        <ScreenBackButton onPress={() => router.back()} className="mr-2 justify-center py-1 active:opacity-70" />
         <Text style={[styles.headerTitle, { color: theme.text }]}>Evening Examination</Text>
       </View>
       <View style={styles.content}>
@@ -31,8 +30,6 @@ export default function ExaminationScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingVertical: 12, borderBottomWidth: 1 },
-  backBtn: { marginRight: 8 },
-  backText: { fontSize: 16, fontFamily: fontFamily.medium },
   headerTitle: { fontSize: 18, fontFamily: fontFamily.bold },
   content: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
   placeholder: { fontSize: 16, textAlign: 'center' },

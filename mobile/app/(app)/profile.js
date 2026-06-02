@@ -6,6 +6,7 @@ import { View, Text, StyleSheet, TouchableOpacity, SafeAreaView } from 'react-na
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { BottomNav } from '../../src/components/BottomNav';
+import { ChevronIcon } from '../../src/components/ChevronIcon';
 import { fontFamily, radius } from '../../src/theme/colors';
 
 export default function ProfileScreen() {
@@ -26,7 +27,7 @@ export default function ProfileScreen() {
           style={[styles.settingsBtn, { backgroundColor: theme.card, borderColor: theme.border }]}
         >
           <Text style={[styles.settingsBtnText, { color: theme.text }]}>Settings</Text>
-          <Text style={[styles.chevron, { color: theme.textSecondary }]}>›</Text>
+          <ChevronIcon direction="right" size={22} color={theme.textSecondary} />
         </TouchableOpacity>
       </View>
       <BottomNav activeTab="profile" />
@@ -60,5 +61,4 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   settingsBtnText: { fontSize: 16, fontFamily: fontFamily.medium },
-  chevron: { fontSize: 18 },
 });

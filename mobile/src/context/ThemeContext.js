@@ -17,7 +17,7 @@ export function ThemeProvider({ children }) {
   const theme = getTheme(colorScheme);
   return (
     <ThemeContext.Provider value={{ colorScheme, theme }}>
-      <View className={cn('flex-1 bg-background-light dark:bg-slate-800', colorScheme === 'dark' && 'dark')}>
+      <View className={cn('flex-1 bg-background-light dark:bg-background-dark', colorScheme === 'dark' && 'dark')}>
         {children}
       </View>
     </ThemeContext.Provider>

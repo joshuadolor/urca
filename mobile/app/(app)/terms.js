@@ -2,9 +2,10 @@
  * Terms of use — draft for engineering; replace with counsel-approved text before launch.
  */
 import React from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, SafeAreaView } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, SafeAreaView } from 'react-native';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
+import { ScreenBackButton } from '../../src/components/ScreenBackButton';
 import { fontFamily } from '../../src/theme/colors';
 
 export default function TermsScreen() {
@@ -12,9 +13,7 @@ export default function TermsScreen() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]} edges={['top']}>
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn} accessibilityLabel="Back">
-          <Text style={[styles.backText, { color: theme.primary }]}>‹ Back</Text>
-        </TouchableOpacity>
+        <ScreenBackButton onPress={() => router.back()} className="mr-2 justify-center py-1 active:opacity-70" />
         <Text style={[styles.headerTitle, { color: theme.text }]}>Terms of use</Text>
       </View>
       <ScrollView contentContainerStyle={styles.scroll} accessibilityRole="text">
@@ -43,8 +42,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: 1,
   },
-  backBtn: { paddingVertical: 8, paddingRight: 16 },
-  backText: { fontSize: 16, fontFamily: fontFamily.medium },
   headerTitle: { fontSize: 18, fontFamily: fontFamily.bold },
   scroll: { padding: 20, paddingBottom: 40 },
   draft: {

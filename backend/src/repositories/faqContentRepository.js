@@ -55,4 +55,33 @@ function reset() {
   memory = cloneSeed();
 }
 
-module.exports = { load, save, reset, cloneSeed };
+/** Ensure persisted FAQ file exists with seed content (does not overwrite). */
+function ensureSeeded() {
+  const p = useMemory() ? null : storePath();
+  const created = !useMemory() && !fs.existsSync(p);
+  const data = load();
+  return {
+    path: p,
+    created,
+    topics: data.topics.length,
+    questions: data.questions.length,
+  };
+}
+
+/** Overwrite FAQ store with static seed from faqSeed.js. */
+function resetToSeed() {
+  const data = cloneSeed();
+  if (useMemory()) {
+    memory = data;
+    return { path: null, reset: true, topics: data.topics.length, questions: data.questions.length };
+  }
+  save(data);
+  return {
+    path: storePath(),
+    reset: true,
+    topics: data.topics.length,
+    questions: data.questions.length,
+  };
+}
+
+module.exports = { load, save, reset, cloneSeed, ensureSeeded, resetToSeed };

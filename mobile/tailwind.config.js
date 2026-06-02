@@ -6,8 +6,17 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        primary: '#135bec',
+        primary: {
+          DEFAULT: '#135bec',
+          light: '#7eb0ff',
+        },
         gold: '#D4AF37',
+        rosary: {
+          DEFAULT: '#8B5E3C',
+          light: '#E0B88A',
+          fill: '#8B5E3C',
+          'fill-dark': '#C48858',
+        },
         'background-light': '#f6f6f8',
         'background-dark': '#101622',
         cream: '#faf9f6',

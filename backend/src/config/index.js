@@ -19,10 +19,31 @@ const superadminEmail =
 const superadminPassword = process.env.SUPERADMIN_PASSWORD || '';
 const userDefaultPassword = process.env.USER_DEFAULT_PASSWORD || '';
 
+function originFromUrl(url) {
+  if (!url) return null;
+  try {
+    return new URL(url).origin;
+  } catch {
+    return null;
+  }
+}
+
+/** Origins allowed for CORS (Expo app + admin console served from this API). */
+function buildCorsOrigins(frontendOrigins, apiBaseUrl, listenPort) {
+  const apiOrigins = [
+    originFromUrl(apiBaseUrl),
+    originFromUrl(`http://localhost:${listenPort}`),
+    originFromUrl(`http://127.0.0.1:${listenPort}`),
+  ].filter(Boolean);
+  return [...new Set([...frontendOrigins, ...apiOrigins])];
+}
+
+const apiBaseUrl = process.env.API_BASE_URL || `http://localhost:${port}`;
+
 module.exports = {
   env: process.env.NODE_ENV || 'development',
   port,
-  apiBaseUrl: process.env.API_BASE_URL || `http://localhost:${port}`,
+  apiBaseUrl,
 
   jwt: {
     secret: required('JWT_SECRET') || 'dev-secret-min-32-characters-long',
@@ -42,11 +63,14 @@ module.exports = {
       .split(',')
       .map((o) => o.trim())
       .filter(Boolean);
+    const corsOrigins = buildCorsOrigins(frontendOrigins, apiBaseUrl, port);
     return {
       /** Primary origin (OAuth redirects); first entry in FRONTEND_ORIGIN. */
       frontendOrigin: frontendOrigins[0] || defaultOrigin,
-      /** All allowed browser origins for CORS (comma-separated FRONTEND_ORIGIN). */
+      /** Expo / web app origins from FRONTEND_ORIGIN. */
       frontendOrigins,
+      /** CORS allowlist: FRONTEND_ORIGIN + API_BASE_URL (admin UI at /admin). */
+      corsOrigins,
     };
   })(),
 
@@ -64,4 +88,14 @@ module.exports = {
       .map((e) => e.trim().toLowerCase())
       .filter(Boolean),
   ].filter(Boolean),
+
+  /** Global /api rate limit (express-rate-limit). */
+  rateLimit: {
+    windowMs: parseInt(process.env.RATE_LIMIT_WINDOW_MS || String(15 * 60 * 1000), 10),
+    max: parseInt(
+      process.env.RATE_LIMIT_MAX ||
+        ((process.env.NODE_ENV || 'development') === 'production' ? '100' : '1000'),
+      10
+    ),
+  },
 };

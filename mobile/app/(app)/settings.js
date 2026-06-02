@@ -14,6 +14,8 @@ import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { useSettings } from '../../src/context/SettingsContext';
 import { BottomNav } from '../../src/components/BottomNav';
+import { ScreenBackButton } from '../../src/components/ScreenBackButton';
+import { ChevronIcon } from '../../src/components/ChevronIcon';
 import { fontFamily, radius } from '../../src/theme/colors';
 
 const THEME_OPTIONS = [
@@ -29,9 +31,7 @@ export default function Settings() {
   return (
     <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]} edges={['top']}>
       <View style={[styles.header, { borderBottomColor: theme.border }]}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={[styles.backText, { color: theme.primary }]}>‹ Back</Text>
-        </TouchableOpacity>
+        <ScreenBackButton onPress={() => router.back()} className="mr-2 justify-center py-1 active:opacity-70" />
         <Text style={[styles.headerTitle, { color: theme.text }]}>Settings</Text>
       </View>
       <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent}>
@@ -73,7 +73,7 @@ export default function Settings() {
               accessibilityLabel="Send feedback or report a bug"
             >
               <Text style={[styles.legalRowText, { color: theme.text }]}>Send feedback</Text>
-              <Text style={[styles.chevron, { color: theme.textSecondary }]}>›</Text>
+              <ChevronIcon direction="right" size={22} color={theme.textSecondary} />
             </TouchableOpacity>
           </View>
         </View>
@@ -87,7 +87,7 @@ export default function Settings() {
               accessibilityLabel="Privacy policy"
             >
               <Text style={[styles.legalRowText, { color: theme.text }]}>Privacy</Text>
-              <Text style={[styles.chevron, { color: theme.textSecondary }]}>›</Text>
+              <ChevronIcon direction="right" size={22} color={theme.textSecondary} />
             </TouchableOpacity>
             <View style={[styles.legalDivider, { backgroundColor: theme.border }]} />
             <TouchableOpacity
@@ -97,7 +97,7 @@ export default function Settings() {
               accessibilityLabel="Terms of use"
             >
               <Text style={[styles.legalRowText, { color: theme.text }]}>Terms of use</Text>
-              <Text style={[styles.chevron, { color: theme.textSecondary }]}>›</Text>
+              <ChevronIcon direction="right" size={22} color={theme.textSecondary} />
             </TouchableOpacity>
           </View>
         </View>
@@ -123,8 +123,6 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderBottomWidth: 1,
   },
-  backBtn: { paddingVertical: 8, paddingRight: 16 },
-  backText: { fontSize: 16, fontFamily: fontFamily.medium },
   headerTitle: { fontSize: 18, fontFamily: fontFamily.bold },
   scroll: { flex: 1 },
   scrollContent: { padding: 16, paddingTop: 24 },
@@ -159,6 +157,5 @@ const styles = StyleSheet.create({
   },
   legalRowText: { fontSize: 16, fontFamily: fontFamily.medium },
   legalDivider: { height: StyleSheet.hairlineWidth },
-  chevron: { fontSize: 18 },
   bottomPad: { height: 40 },
 });

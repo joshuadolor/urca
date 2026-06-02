@@ -17,6 +17,7 @@ import { useTheme } from '../../src/context/ThemeContext';
 import { dashboardApi } from '../../src/api/client';
 import { readDashboardCache, writeDashboardCache } from '../../src/services/dashboardCacheStorage';
 import { BottomNav } from '../../src/components/BottomNav';
+import { ChevronIcon } from '../../src/components/ChevronIcon';
 import { colors, fontFamily, radius } from '../../src/theme/colors';
 
 /** Local assets (no network). */
@@ -164,7 +165,7 @@ export default function Home() {
               <Text style={styles.rosaryCtaSubtitle}>{rosary.subtitle || ''}</Text>
             </View>
           </View>
-          <Text style={styles.chevron}>›</Text>
+          <ChevronIcon direction="right" size={28} color="#ffffff" />
         </TouchableOpacity>
 
         {/* Today's Gospel */}
@@ -212,8 +213,9 @@ export default function Home() {
               </View>
               <Text style={[styles.saintName, { color: theme.text }]}>{saint.name || ''}</Text>
               <Text style={[styles.saintPatronage, { color: theme.textSecondary }]}>{saint.patronage || ''}</Text>
-              <TouchableOpacity onPress={() => router.push('/faith-stories')}>
-                <Text style={[styles.learnStory, { color: theme.primary }]}>LEARN HIS STORY ›</Text>
+              <TouchableOpacity onPress={() => router.push('/faith-stories')} style={styles.linkRow}>
+                <Text style={[styles.learnStory, { color: theme.primary }]}>LEARN HIS STORY</Text>
+                <ChevronIcon direction="right" size={20} color={theme.primary} />
               </TouchableOpacity>
             </View>
           </View>
@@ -231,7 +233,10 @@ export default function Home() {
           style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border, marginTop: 16 }]}
         >
           <Text style={[styles.sectionTitle, { color: theme.text }]}>Evening Examination</Text>
-          <Text style={[styles.linkText, { color: theme.primary, marginTop: 4 }]}>Pray the Examen ›</Text>
+          <View style={styles.linkRow}>
+            <Text style={[styles.linkText, { color: theme.primary, marginTop: 4 }]}>Pray the Examen</Text>
+            <ChevronIcon direction="right" size={20} color={theme.primary} style={{ marginTop: 4 }} />
+          </View>
         </TouchableOpacity>
         <View style={styles.bottomPad} />
       </ScrollView>
@@ -321,7 +326,6 @@ const styles = StyleSheet.create({
   rosaryIcon: { fontSize: 24 },
   rosaryCtaTitle: { color: '#fff', fontSize: 18, fontFamily: fontFamily.bold },
   rosaryCtaSubtitle: { color: 'rgba(255,255,255,0.7)', fontSize: 14, marginTop: 2 },
-  chevron: { color: '#fff', fontSize: 24 },
   section: { marginTop: 32 },
   sectionHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 },
   sectionTitle: { fontSize: 20, fontFamily: fontFamily.bold },
@@ -344,6 +348,7 @@ const styles = StyleSheet.create({
   saintName: { fontSize: 18, fontFamily: fontFamily.bold, marginBottom: 4 },
   saintPatronage: { fontSize: 12, marginBottom: 12 },
   learnStory: { fontSize: 12, fontFamily: fontFamily.bold },
+  linkRow: { flexDirection: 'row', alignItems: 'center', gap: 2 },
   quoteWrap: {
     marginTop: 32,
     paddingVertical: 24,

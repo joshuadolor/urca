@@ -15,6 +15,8 @@ import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { bibleApi } from '../../src/api/client';
 import { BottomNav } from '../../src/components/BottomNav';
+import { ScreenBackButton } from '../../src/components/ScreenBackButton';
+import { ChevronIcon } from '../../src/components/ChevronIcon';
 import { colors, fontFamily, radius } from '../../src/theme/colors';
 import { BIBLE_ATTRIBUTION_SHORT, BIBLE_ATTRIBUTION_DETAIL } from '../../src/constants/bibleAttribution';
 
@@ -82,9 +84,7 @@ export default function BibleScreen() {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]} edges={['top']}>
         <View style={[styles.header, { borderBottomColor: theme.border }]}>
-          <TouchableOpacity onPress={() => setChapter(null)} style={styles.backBtn} accessibilityLabel="Back to chapters">
-            <Text style={[styles.backText, { color: theme.primary }]}>‹ Back</Text>
-          </TouchableOpacity>
+          <ScreenBackButton onPress={() => setChapter(null)} accessibilityLabel="Back to chapters" />
           <Text style={[styles.headerTitle, { color: theme.text }]} accessibilityRole="header">
             {chapter.bookName} {chapter.chapterNumber}
           </Text>
@@ -114,9 +114,13 @@ export default function BibleScreen() {
     return (
       <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]} edges={['top']}>
         <View style={[styles.header, { borderBottomColor: theme.border }]}>
-          <TouchableOpacity onPress={() => { setSelectedBook(null); setChapterError(null); }} style={styles.backBtn} accessibilityLabel="Back to books">
-            <Text style={[styles.backText, { color: theme.primary }]}>‹ Back</Text>
-          </TouchableOpacity>
+          <ScreenBackButton
+            onPress={() => {
+              setSelectedBook(null);
+              setChapterError(null);
+            }}
+            accessibilityLabel="Back to books"
+          />
           <Text style={[styles.headerTitle, { color: theme.text }]}>{selectedBook.name}</Text>
           <View style={styles.backBtn} />
         </View>
@@ -143,7 +147,7 @@ export default function BibleScreen() {
                 accessibilityLabel={`Chapter ${num}`}
               >
                 <Text style={[styles.chapterRowText, { color: theme.text }]}>Chapter {num}</Text>
-                <Text style={[styles.chevron, { color: theme.textSecondary }]}>›</Text>
+                <ChevronIcon direction="right" size={22} color={theme.textSecondary} />
               </TouchableOpacity>
             ))}
             <AttributionFooter theme={theme} translation="World English Bible" />
@@ -193,7 +197,7 @@ export default function BibleScreen() {
             >
               <Text style={[styles.bookName, { color: theme.text }]}>{book.name}</Text>
               <Text style={[styles.bookMeta, { color: theme.textSecondary }]}>{book.chaptersCount} chapters</Text>
-              <Text style={[styles.chevron, { color: theme.textSecondary }]}>›</Text>
+              <ChevronIcon direction="right" size={22} color={theme.textSecondary} />
             </TouchableOpacity>
           ))}
           <AttributionFooter theme={theme} translation="World English Bible" />
@@ -215,7 +219,6 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
   },
   backBtn: { minWidth: 60 },
-  backText: { fontSize: 16, fontFamily: fontFamily.medium },
   headerTitle: { fontSize: 18, fontFamily: fontFamily.bold },
   loadingWrap: { flex: 1, justifyContent: 'center', alignItems: 'center', gap: 12, paddingHorizontal: 24 },
   errorText: { fontSize: 16, textAlign: 'center' },
@@ -233,7 +236,6 @@ const styles = StyleSheet.create({
   },
   bookName: { flex: 1, fontSize: 16, fontFamily: fontFamily.semibold },
   bookMeta: { fontSize: 12, marginRight: 8 },
-  chevron: { fontSize: 18 },
   chapterList: { padding: 16, paddingBottom: 24 },
   chapterRow: {
     flexDirection: 'row',

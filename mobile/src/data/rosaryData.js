@@ -35,6 +35,108 @@ export const MYSTERIES = [
   { id: 'luminous-5', mysterySetId: 'luminous', order: 5, name: 'The Institution of the Eucharist', scriptureRef: 'Mt 26:26-29; 1 Cor 11:23-26', scriptureQuote: 'Take and eat; this is my body.', fruitOfMystery: 'Adoration', description: 'At the Last Supper Christ gives His Body and Blood as food for the journey. We adore His Real Presence and thank Him for the sacrifice of the Mass.' },
 ];
 
+/** Liturgical feast linked to each mystery (General Roman Calendar / US). */
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+
+const MYSTERY_FEAST = {
+  'joyful-1': { feastName: 'Solemnity of the Annunciation', month: 3, day: 25 },
+  'joyful-2': { feastName: 'Feast of the Visitation', month: 5, day: 31 },
+  'joyful-3': { feastName: 'Solemnity of the Nativity of the Lord', month: 12, day: 25 },
+  'joyful-4': { feastName: 'Feast of the Presentation of the Lord', month: 2, day: 2 },
+  'joyful-5': {
+    feastName: 'Holy Family',
+    moveableNote:
+      'Sunday within the Octave of Christmas (the Sunday after December 25; date varies each year)',
+  },
+  'sorrowful-1': {
+    feastName: 'Holy Thursday',
+    moveableNote:
+      'Evening of Holy Thursday at the beginning of the Paschal Triduum (date varies each year)',
+  },
+  'sorrowful-2': {
+    feastName: 'Good Friday',
+    moveableNote: 'Friday of Holy Week (date varies each year)',
+  },
+  'sorrowful-3': {
+    feastName: 'Good Friday',
+    moveableNote: 'Friday of Holy Week (date varies each year)',
+  },
+  'sorrowful-4': {
+    feastName: 'Good Friday',
+    moveableNote: 'Friday of Holy Week (date varies each year)',
+  },
+  'sorrowful-5': {
+    feastName: 'Good Friday',
+    moveableNote: 'Friday of Holy Week (date varies each year)',
+  },
+  'glorious-1': {
+    feastName: 'Easter Sunday',
+    moveableNote:
+      'First Sunday after the first full moon on or after March 21 (date varies each year)',
+  },
+  'glorious-2': {
+    feastName: 'Ascension of the Lord',
+    moveableNote:
+      'Forty days after Easter — Thursday in the universal calendar; many U.S. dioceses observe the following Sunday (date varies)',
+  },
+  'glorious-3': {
+    feastName: 'Pentecost Sunday',
+    moveableNote: 'Fifty days after Easter (date varies each year)',
+  },
+  'glorious-4': {
+    feastName: 'Solemnity of the Assumption of the Blessed Virgin Mary',
+    month: 8,
+    day: 15,
+  },
+  'glorious-5': { feastName: 'Queenship of the Blessed Virgin Mary', month: 8, day: 22 },
+  'luminous-1': {
+    feastName: 'Feast of the Baptism of the Lord',
+    moveableNote: 'Sunday after the Epiphany (date varies each year)',
+  },
+  'luminous-2': {
+    feastName: 'Second Sunday in Ordinary Time (Year C)',
+    moveableNote:
+      'When the Gospel of Cana is proclaimed; not a fixed calendar date (varies each year)',
+  },
+  'luminous-3': {
+    feastName: 'Christ’s public ministry',
+    moveableNote: 'Meditated throughout Ordinary Time; no single feast day on the calendar',
+  },
+  'luminous-4': { feastName: 'Feast of the Transfiguration of the Lord', month: 8, day: 6 },
+  'luminous-5': {
+    feastName: 'Holy Thursday & Corpus Christi',
+    moveableNote:
+      'Institution of the Eucharist at the Mass of the Lord’s Supper (Holy Thursday); Corpus Christi follows Trinity Sunday (dates vary)',
+  },
+};
+
+/** @param {{ month?: number, day?: number }} feast */
+export function formatMysteryFeastDate(feast) {
+  if (!feast?.month || !feast?.day) return null;
+  return `${MONTH_NAMES[feast.month - 1]} ${feast.day}`;
+}
+
+function withFeastObservance(mystery) {
+  if (!mystery) return null;
+  const feast = MYSTERY_FEAST[mystery.id] ?? null;
+  if (!feast) return mystery;
+  const feastDate = formatMysteryFeastDate(feast);
+  return { ...mystery, feast, feastDate };
+}
+
 // --- Prayers (opening, decade, closing) — USCCB / tradition ---
 export const PRAYERS = [
   { id: 'sign_of_the_cross', name: 'Sign of the Cross', type: 'opening', order: 1, text: 'In the name of the Father, and of the Son, and of the Holy Spirit. Amen.' },
@@ -68,11 +170,13 @@ export function getMysterySetById(id) {
 }
 
 export function getMysteriesBySetId(mysterySetId) {
-  return MYSTERIES.filter((m) => m.mysterySetId === mysterySetId).sort((a, b) => a.order - b.order);
+  return MYSTERIES.filter((m) => m.mysterySetId === mysterySetId)
+    .sort((a, b) => a.order - b.order)
+    .map(withFeastObservance);
 }
 
 export function getMysteryById(id) {
-  return MYSTERIES.find((m) => m.id === id) || null;
+  return withFeastObservance(MYSTERIES.find((m) => m.id === id) || null);
 }
 
 export function getPrayerById(id) {
@@ -110,10 +214,11 @@ export function buildRosarySteps(mysterySetId) {
     if (p) steps.push({ prayerName: p.name, text: p.text });
   }
 
-  // Five decades: each = 1 Our Father + 10 Hail Mary + 1 Glory Be
+  // Five decades: 1 Our Father + 10 Hail Mary + Glory Be + Fatima Prayer (after each decade)
   const ourFather = getPrayer('our_father');
   const hailMary = getPrayer('hail_mary');
   const gloryBe = getPrayer('glory_be');
+  const fatimaPrayer = getPrayer('fatima_prayer');
   for (let d = 0; d < 5; d++) {
     const mystery = mysteries[d] || null;
     if (ourFather) steps.push({ prayerName: ourFather.name, text: ourFather.text, decadeOrder: d + 1, mystery });
@@ -121,6 +226,14 @@ export function buildRosarySteps(mysterySetId) {
       if (hailMary) steps.push({ prayerName: hailMary.name, text: hailMary.text, decadeOrder: d + 1, hailMaryInDecade: h, mystery });
     }
     if (gloryBe) steps.push({ prayerName: gloryBe.name, text: gloryBe.text, decadeOrder: d + 1, mystery });
+    if (fatimaPrayer) {
+      steps.push({
+        prayerName: fatimaPrayer.name,
+        text: fatimaPrayer.text,
+        decadeOrder: d + 1,
+        mystery,
+      });
+    }
   }
 
   // Closing

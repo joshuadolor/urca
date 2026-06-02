@@ -5,19 +5,43 @@ import React, { useState, useEffect } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
-  TouchableOpacity,
+  Pressable,
   ScrollView,
   ActivityIndicator,
-  SafeAreaView,
   Share,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import { useTheme } from '../../src/context/ThemeContext';
 import { faqApi } from '../../src/api/client';
 import { readFaqCache, writeFaqCache } from '../../src/services/faqCacheStorage';
 import { BottomNav } from '../../src/components/BottomNav';
-import { colors, fontFamily, radius } from '../../src/theme/colors';
+import { ScreenBackButton } from '../../src/components/ScreenBackButton';
+import { ChevronIcon } from '../../src/components/ChevronIcon';
+import { cn } from '../../src/lib/cn';
+
+/** Scripture / Catechism citation — soft panel, no accent bar. */
+function RefPanel({ label, body, citation }) {
+  if (!body && !citation) return null;
+  return (
+    <View className="mb-3 rounded-lg bg-slate-100/90 px-3.5 py-3 dark:bg-slate-900/70">
+      <Text className="mb-1.5 text-sm font-semibold text-slate-800 dark:text-slate-200">{label}</Text>
+      {body ? (
+        <Text className="text-sm leading-[22px] text-slate-600 dark:text-slate-300">{body}</Text>
+      ) : null}
+      {citation ? (
+        <Text
+          className={cn(
+            'text-sm text-slate-500 dark:text-slate-400',
+            body ? 'mt-2' : ''
+          )}
+        >
+          {citation}
+        </Text>
+      ) : null}
+    </View>
+  );
+}
 
 export default function FaqScreen() {
   const { theme } = useTheme();
@@ -79,7 +103,9 @@ export default function FaqScreen() {
     }).catch((e) => {
       if (!cancelled) setError(e.message);
     });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, [selectedTopicId, allQuestions.length]);
 
   const filteredQuestions = search.trim()
@@ -101,120 +127,134 @@ export default function FaqScreen() {
   };
 
   return (
-    <SafeAreaView style={[styles.container, { backgroundColor: theme.background }]} edges={['top']}>
-      <View style={[styles.header, { borderBottomColor: theme.border }]}>
-        <TouchableOpacity onPress={() => router.back()} style={styles.backBtn}>
-          <Text style={[styles.backText, { color: theme.primary }]}>‹ Learn</Text>
-        </TouchableOpacity>
-        <Text style={[styles.headerTitle, { color: theme.text }]}>Catholic Q&A</Text>
-        <View style={styles.backBtn} />
+    <SafeAreaView className="flex-1 bg-background-light dark:bg-background-dark" edges={['top']}>
+      <View className="flex-row items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-700">
+        <ScreenBackButton onPress={() => router.back()} />
+        <Text className="font-semibold text-[17px] text-slate-900 dark:text-slate-100">Catholic Q&A</Text>
+        <View className="min-w-[60px]" />
       </View>
       {loading && !questions.length ? (
-        <View style={styles.loadingWrap}>
-          <ActivityIndicator size="large" color={colors.primary} />
+        <View className="flex-1 items-center justify-center">
+          <ActivityIndicator size="large" color={theme.primary} />
         </View>
       ) : error && !questions.length ? (
-        <View style={styles.loadingWrap}>
-          <Text style={[styles.errorText, { color: theme.text }]}>{error}</Text>
+        <View className="flex-1 items-center justify-center px-6">
+          <Text className="text-center text-base text-slate-900 dark:text-slate-100">{error}</Text>
         </View>
       ) : (
         <>
           <ScrollView
-            style={styles.scroll}
-            contentContainerStyle={styles.scrollContent}
+            className="flex-1"
+            contentContainerClassName="pb-[100px]"
             showsVerticalScrollIndicator={false}
           >
-            <View style={[styles.sectionHead, { borderColor: theme.border }]}>
-              <Text style={[styles.sectionTitle, { color: theme.text }]}>Common Questions</Text>
-              <Text style={[styles.sectionSubtitle, { color: theme.textSecondary }]}>
+            <View className="px-5 pb-2 pt-4">
+              <Text className="font-bold text-xl text-slate-900 dark:text-slate-100">Common Questions</Text>
+              <Text className="mt-1 text-[13px] text-slate-500 dark:text-slate-400">
                 Defending the Catholic Faith with Scripture
               </Text>
             </View>
-            <View style={styles.chipRow}>
-              <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
+            <View className="py-3">
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerClassName="flex-row gap-2 px-4"
+              >
                 {topics.map((t) => {
                   const isAll = t.slug === 'all';
                   const isSelected =
                     (isAll && !selectedTopicId) || (!isAll && selectedTopicId === t.id);
                   return (
-                    <TouchableOpacity
+                    <Pressable
                       key={t.id}
                       onPress={() => setSelectedTopicId(isAll ? null : t.id)}
-                      style={[
-                        styles.chip,
-                        isSelected && { backgroundColor: theme.primary },
-                      ]}
+                      className={cn(
+                        'mr-2 rounded-full px-4 py-2.5 active:opacity-80',
+                        isSelected ? 'bg-primary' : 'bg-transparent'
+                      )}
                     >
                       <Text
-                        style={[
-                          styles.chipText,
-                          { color: isSelected ? '#fff' : theme.textSecondary },
-                          isSelected && styles.chipTextBold,
-                        ]}
+                        className={cn(
+                          'text-[13px] font-medium',
+                          isSelected ? 'font-semibold text-white' : 'text-slate-500 dark:text-slate-400'
+                        )}
                       >
                         {t.name}
                       </Text>
-                    </TouchableOpacity>
+                    </Pressable>
                   );
                 })}
               </ScrollView>
             </View>
             {loading ? (
-              <ActivityIndicator size="small" color={colors.primary} style={{ marginVertical: 24 }} />
+              <ActivityIndicator
+                size="small"
+                color={theme.primary}
+                className="my-6"
+              />
             ) : (
-              <View style={styles.cardList}>
+              <View className="gap-3 p-4">
                 {filteredQuestions.map((q) => {
                   const isExpanded = expandedId === q.id;
                   return (
                     <View
                       key={q.id}
-                      style={[styles.card, { backgroundColor: theme.card, borderColor: theme.border }]}
+                      className="overflow-hidden rounded-xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900"
                     >
-                      <TouchableOpacity
+                      <Pressable
                         onPress={() => toggleExpand(q.id)}
-                        style={styles.cardHeader}
-                        activeOpacity={0.8}
+                        className="flex-row items-center justify-between p-4 active:opacity-80"
                       >
-                        <Text style={[styles.cardQuestion, { color: theme.text }]} numberOfLines={2}>
+                        <Text
+                          className="flex-1 font-semibold text-base text-slate-900 dark:text-slate-100"
+                        >
                           {q.question}
                         </Text>
-                        <Text style={[styles.expandIcon, { color: theme.textSecondary }]}>
-                          {isExpanded ? '∧' : '∨'}
-                        </Text>
-                      </TouchableOpacity>
+                        <ChevronIcon
+                          direction={isExpanded ? 'up' : 'down'}
+                          size={24}
+                          color={theme.textSecondary}
+                          style={{ marginLeft: 8 }}
+                        />
+                      </Pressable>
                       {isExpanded && (
-                        <View style={styles.cardBody}>
-                          <Text style={[styles.answer, { color: theme.text }]}>{q.answer}</Text>
-                          {q.scriptureRef && (
-                            <View style={[styles.refBlock, { borderColor: colors.primary }]}>
-                              <Text style={[styles.refLabel, { color: colors.primary }]}>
-                                Scripture Reference
-                              </Text>
-                              <Text style={[styles.refQuote, { color: theme.text }]}>
-                                {q.scriptureQuote || q.scriptureRef}
-                              </Text>
-                            </View>
-                          )}
-                          {q.catechismRef && (
-                            <View style={[styles.refBlock, { borderColor: theme.primary }]}>
-                              <Text style={[styles.refLabel, { color: theme.primary }]}>
-                                Catechism Reference
-                              </Text>
-                              <Text style={[styles.refQuote, { color: theme.text }]}>
-                                {q.catechismQuote || q.catechismRef}
-                              </Text>
-                            </View>
-                          )}
-                          <View style={styles.cardActions}>
-                            <TouchableOpacity
-                              onPress={() => shareAnswer(q)}
-                              style={[styles.actionBtn, { backgroundColor: `${theme.primary}15` }]}
-                            >
-                              <Text style={[styles.actionBtnText, { color: theme.primary }]}>
-                                Share Answer
-                              </Text>
-                            </TouchableOpacity>
-                          </View>
+                        <View className="px-4 pb-4 pt-0">
+                          <Text className="mb-3 text-[15px] leading-[22px] text-slate-900 dark:text-slate-100">
+                            {q.answer}
+                          </Text>
+                          {q.scriptureRef ? (
+                            <RefPanel
+                              label="Scripture"
+                              body={
+                                q.scriptureQuote && q.scriptureQuote !== q.scriptureRef
+                                  ? q.scriptureQuote
+                                  : null
+                              }
+                              citation={q.scriptureRef}
+                            />
+                          ) : null}
+                          {q.catechismRef ? (
+                            <RefPanel
+                              label="Catechism"
+                              body={
+                                q.catechismQuote && q.catechismQuote !== q.catechismRef
+                                  ? q.catechismQuote
+                                  : null
+                              }
+                              citation={q.catechismRef}
+                            />
+                          ) : null}
+                          <Pressable
+                            onPress={() => shareAnswer(q)}
+                            className="mt-1 flex-row items-center gap-1.5 self-start py-2 active:opacity-70"
+                            accessibilityRole="button"
+                            accessibilityLabel="Share answer"
+                          >
+                            <MaterialIcons name="share" size={18} color={theme.primary} />
+                            <Text className="text-sm font-medium text-primary dark:text-primary-light">
+                              Share
+                            </Text>
+                          </Pressable>
                         </View>
                       )}
                     </View>
@@ -229,76 +269,3 @@ export default function FaqScreen() {
     </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  container: { flex: 1 },
-  header: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingVertical: 12,
-    borderBottomWidth: 1,
-  },
-  backBtn: { minWidth: 60 },
-  backText: { fontSize: 16, fontFamily: fontFamily.medium },
-  headerTitle: { fontSize: 17, fontFamily: fontFamily.semibold },
-  loadingWrap: { flex: 1, justifyContent: 'center', alignItems: 'center' },
-  errorText: { fontSize: 16 },
-  scroll: { flex: 1 },
-  scrollContent: { paddingBottom: 100 },
-  sectionHead: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 8 },
-  sectionTitle: { fontSize: 20, fontFamily: fontFamily.bold },
-  sectionSubtitle: { fontSize: 13, marginTop: 4 },
-  chipRow: { paddingVertical: 12 },
-  chips: { paddingHorizontal: 16, gap: 8, flexDirection: 'row' },
-  chip: {
-    paddingHorizontal: 16,
-    paddingVertical: 10,
-    borderRadius: radius.full,
-    marginRight: 8,
-    backgroundColor: 'transparent',
-    borderWidth: 1,
-    borderColor: 'transparent',
-  },
-  chipText: { fontSize: 13, fontFamily: fontFamily.medium },
-  chipTextBold: { fontFamily: fontFamily.semibold },
-  cardList: { padding: 16, gap: 12 },
-  card: {
-    borderRadius: 12,
-    borderWidth: 1,
-    overflow: 'hidden',
-  },
-  cardHeader: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    padding: 16,
-  },
-  cardQuestion: { flex: 1, fontSize: 16, fontFamily: fontFamily.semibold },
-  expandIcon: { fontSize: 18, marginLeft: 8 },
-  cardBody: { paddingHorizontal: 16, paddingBottom: 16, paddingTop: 0 },
-  answer: { fontSize: 15, lineHeight: 22, marginBottom: 12 },
-  refBlock: {
-    borderLeftWidth: 4,
-    padding: 12,
-    marginBottom: 12,
-    borderRadius: 4,
-  },
-  refLabel: {
-    fontSize: 11,
-    fontFamily: fontFamily.bold,
-    textTransform: 'uppercase',
-    letterSpacing: 1,
-    marginBottom: 6,
-  },
-  refQuote: { fontSize: 14, fontStyle: 'italic' },
-  cardActions: { flexDirection: 'row', gap: 8, marginTop: 8 },
-  actionBtn: {
-    flex: 1,
-    paddingVertical: 10,
-    borderRadius: 12,
-    alignItems: 'center',
-  },
-  actionBtnText: { fontSize: 13, fontFamily: fontFamily.bold },
-});

@@ -75,7 +75,7 @@ maestro test .maestro/flows/rosary-daily.yaml
 | `src/lib/cn.js` | `cn()` helper for conditional classes |
 | `src/theme/colors.js` | Legacy tokens — still used by screens not yet migrated |
 
-Dark mode: `ThemeProvider` sets the `dark` class on the root; use `dark:` variants (e.g. `bg-background-light dark:bg-slate-800`).
+Dark mode: `ThemeProvider` sets the `dark` class on the root; use `dark:` variants (e.g. `bg-background-light dark:bg-background-dark`, `text-primary dark:text-primary-light`).
 
 After changing Tailwind or Metro config, restart with **`npm run start:clear`**.
 
